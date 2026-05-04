@@ -551,12 +551,212 @@
       color: var(--accent);
     }
 
-    /* ===== RESPONSIVE ===== */
+    .kinematics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1rem;
+    }
+
+    /* ===== HAMBURGER MENU ===== */
+    .nav-hamburger {
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      width: 40px;
+      height: 40px;
+      background: transparent;
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 8px;
+      cursor: pointer;
+      gap: 5px;
+      padding: 0;
+      flex-shrink: 0;
+    }
+
+    .nav-hamburger span {
+      display: block;
+      width: 20px;
+      height: 2px;
+      background: var(--text);
+      border-radius: 2px;
+      transition: all 0.3s;
+    }
+
+    .nav-hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .nav-hamburger.open span:nth-child(2) { opacity: 0; }
+    .nav-hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    .nav-drawer {
+      display: none;
+      position: fixed;
+      top: 60px;
+      left: 0;
+      right: 0;
+      background: rgba(11,14,26,0.98);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(247,201,72,0.15);
+      z-index: 99;
+      padding: 1rem 1.5rem 1.5rem;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .nav-drawer.open { display: flex; }
+
+    .nav-drawer a {
+      display: block;
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 1rem;
+      font-weight: 500;
+      padding: 0.85rem 0;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+      transition: color 0.2s;
+    }
+
+    .nav-drawer a:last-child { border-bottom: none; }
+    .nav-drawer a:hover { color: var(--accent); }
+
+    /* ===== LAPTOP OPTIMIZATIONS (769px – 1280px) ===== */
+    @media (min-width: 769px) and (max-width: 1280px) {
+      .container { max-width: 960px; padding: 0 1.5rem; }
+      h1 { font-size: clamp(2.4rem, 5vw, 3.8rem); }
+      h2 { font-size: clamp(1.6rem, 3.5vw, 2.4rem); }
+      .concepts-grid { grid-template-columns: repeat(2, 1fr); gap: 1.2rem; }
+      .card { padding: 1.6rem; }
+      section { padding: 4rem 1.5rem; }
+      .formula-table th, .formula-table td { padding: 0.75rem 1rem; }
+      .diagram-wrap { padding: 1.5rem; }
+      .diagram-wrap svg { height: auto; }
+    }
+
+    /* ===== TABLET (641px – 768px) ===== */
+    @media (min-width: 641px) and (max-width: 768px) {
+      nav { padding: 0 1.2rem; height: 58px; }
+      .nav-links { display: none; }
+      .nav-hamburger { display: flex; }
+
+      .container { max-width: 100%; padding: 0 1.2rem; }
+      h1 { font-size: 2.6rem; }
+      h2 { font-size: 1.9rem; }
+
+      section { padding: 3.5rem 1.2rem; }
+      .hero { min-height: 90vh; padding: 3rem 1.5rem; }
+
+      .concepts-grid { grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+      .card { padding: 1.4rem; }
+
+      /* SVG diagrams scroll on tablet */
+      .diagram-wrap { overflow-x: auto; padding: 1.2rem; }
+      .diagram-wrap svg { min-width: 520px; }
+
+      /* Table scroll */
+      .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+      .formula-table { min-width: 600px; }
+
+      /* Quiz/desc tabs wrap nicely */
+      .quiz-tabs, .desc-tabs { gap: 0.4rem; }
+      .tab-btn, .desc-tab-btn { padding: 0.5rem 1.1rem; font-size: 0.85rem; }
+
+      .btn-row { gap: 0.8rem; }
+      .btn { padding: 0.75rem 1.6rem; font-size: 0.9rem; }
+    }
+
+    /* ===== MOBILE (max 640px) ===== */
     @media (max-width: 640px) {
-      nav { padding: 0 1rem; }
-      .nav-links { gap: 1rem; }
-      .nav-links a { font-size: 0.8rem; }
-      section { padding: 3rem 1.2rem; }
+      /* Nav → hamburger */
+      nav { padding: 0 1rem; height: 56px; }
+      .nav-links { display: none; }
+      .nav-hamburger { display: flex; }
+
+      /* Typography */
+      body { font-size: 15px; line-height: 1.65; }
+      h1 { font-size: clamp(2rem, 9vw, 2.8rem); line-height: 1.1; }
+      h2 { font-size: clamp(1.5rem, 6vw, 2rem); }
+      h3 { font-size: 1.1rem; }
+
+      /* Layout */
+      section { padding: 2.5rem 1rem; }
+      .container { padding: 0; }
+      .hero { min-height: 85vh; padding: 2rem 1.2rem; }
+      .hero-sub { font-size: 1rem; }
+      .hero-tag { font-size: 0.72rem; }
+
+      /* Buttons */
+      .btn-row { flex-direction: column; align-items: center; gap: 0.7rem; }
+      .btn { width: 100%; max-width: 280px; text-align: center; padding: 0.85rem 1.5rem; font-size: 0.92rem; }
+
+      /* Concept cards — single column */
+      .concepts-grid { grid-template-columns: 1fr; gap: 1rem; }
+      .card { padding: 1.3rem; }
+      .card-icon { width: 42px; height: 42px; font-size: 1.3rem; }
+      .formula-box { font-size: 0.88rem; padding: 0.7rem 1rem; }
+      .analogy-box { font-size: 0.88rem; padding: 0.75rem 1rem; }
+
+      /* SVG diagrams — horizontally scrollable */
+      .diagram-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; padding: 1rem; margin: 1.2rem 0; }
+      .diagram-wrap svg { min-width: 480px; display: block; }
+      .diagram-wrap h3 { font-size: 1rem; margin-bottom: 1rem; }
+      .diagram-caption { font-size: 0.82rem; }
+
+      /* Formula table — scrollable */
+      .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: var(--radius); }
+      .formula-table { min-width: 520px; }
+      .formula-table th { font-size: 0.78rem; padding: 0.65rem 0.9rem; }
+      .formula-table td { font-size: 0.88rem; padding: 0.7rem 0.9rem; }
+
+      /* Kinematics grid → single col */
+      #formulas .container > div[style*="grid"],
+      #formulas .container > div {
+        grid-template-columns: 1fr !important;
+      }
+
+      /* Quiz tabs */
+      .quiz-tabs { gap: 0.4rem; }
+      .tab-btn { padding: 0.5rem 1rem; font-size: 0.82rem; }
+      .question-card { padding: 1.2rem; }
+      .q-text { font-size: 0.93rem; }
+      .answer-box { font-size: 0.88rem; padding: 1rem; }
+      .answer-toggle { font-size: 0.82rem; padding: 0.4rem 0.9rem; }
+
+      /* Descriptive tabs */
+      .desc-tabs { gap: 0.4rem; }
+      .desc-tab-btn { padding: 0.5rem 1rem; font-size: 0.82rem; }
+      .desc-card { padding: 1.2rem; }
+      .desc-q-text { font-size: 0.93rem; }
+      .desc-answer { font-size: 0.88rem; padding: 1rem; }
+      .desc-answer h4 { font-size: 0.78rem; }
+      .key-point { font-size: 0.85rem; padding: 0.7rem 0.9rem; }
+
+      /* Lead text */
+      .lead { font-size: 0.95rem; margin-bottom: 2rem; }
+      .section-label { font-size: 0.72rem; }
+      .section-divider { margin-bottom: 1.5rem; }
+
+      /* Spinning rings — reduce size on mobile for perf */
+      .spinning-ring:nth-child(3),
+      .spinning-ring:nth-child(4) { display: none; }
+
+      /* Footer */
+      footer { padding: 2rem 1rem; font-size: 0.85rem; }
+    }
+
+    /* ===== TOUCH-FRIENDLY INTERACTIVE ELEMENTS ===== */
+    @media (hover: none) and (pointer: coarse) {
+      .card:hover { transform: none; border-color: rgba(255,255,255,0.06); }
+      .answer-toggle { min-height: 44px; display: inline-flex; align-items: center; }
+      .tab-btn, .desc-tab-btn { min-height: 44px; display: inline-flex; align-items: center; }
+      .btn { min-height: 48px; display: inline-flex; align-items: center; justify-content: center; }
+      .nav-drawer a { min-height: 48px; display: flex; align-items: center; }
+    }
+
+    /* ===== PRINT ===== */
+    @media print {
+      nav, .hero-bg, footer { display: none; }
+      .hero { min-height: unset; padding: 2rem; }
+      .card, .question-card, .desc-card { break-inside: avoid; }
+      body { font-size: 13px; background: white; color: black; }
     }
   </style>
 </head>
@@ -572,7 +772,19 @@
     <li><a href="#quiz">Quiz</a></li>
     <li><a href="#descriptive">Descriptive</a></li>
   </ul>
+  <button class="nav-hamburger" id="hamburger" aria-label="Open menu">
+    <span></span><span></span><span></span>
+  </button>
 </nav>
+
+<!-- MOBILE DRAWER -->
+<div class="nav-drawer" id="nav-drawer">
+  <a href="#concepts"   onclick="closeDrawer()">📐 Concepts</a>
+  <a href="#formulas"   onclick="closeDrawer()">📋 Formulas</a>
+  <a href="#diagrams"   onclick="closeDrawer()">🖼 Diagrams</a>
+  <a href="#quiz"       onclick="closeDrawer()">✏️ Quiz</a>
+  <a href="#descriptive" onclick="closeDrawer()">📝 Descriptive Q&A</a>
+</div>
 
 <!-- HERO -->
 <section class="hero" id="hero">
@@ -947,6 +1159,7 @@
     <p class="lead">Organized for exam review. Know these cold.</p>
     <div class="section-divider"></div>
 
+    <div class="table-scroll">
     <table class="formula-table">
       <thead>
         <tr>
@@ -979,10 +1192,11 @@
         <tr><td>Rolling condition</td><td>—</td><td class="mono">v_cm = Rω</td><td>—</td></tr>
       </tbody>
     </table>
+    </div>
 
     <!-- Kinematic equations -->
     <h3 style="margin-top:2.5rem;margin-bottom:1rem;">Rotational Kinematics (constant α)</h3>
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1rem;">
+    <div class="kinematics-grid">
       <div class="formula-box">ω = ω₀ + αt</div>
       <div class="formula-box">θ = ω₀t + ½αt²</div>
       <div class="formula-box">ω² = ω₀² + 2αθ</div>
@@ -1904,6 +2118,27 @@
 </footer>
 
 <script>
+  // Hamburger menu
+  const hamburger = document.getElementById('hamburger');
+  const drawer = document.getElementById('nav-drawer');
+
+  hamburger.addEventListener('click', () => {
+    hamburger.classList.toggle('open');
+    drawer.classList.toggle('open');
+  });
+
+  function closeDrawer() {
+    hamburger.classList.remove('open');
+    drawer.classList.remove('open');
+  }
+
+  // Close drawer when clicking outside
+  document.addEventListener('click', (e) => {
+    if (!hamburger.contains(e.target) && !drawer.contains(e.target)) {
+      closeDrawer();
+    }
+  });
+
   // Tab switching
   const panels = { easy: 'panel-easy', medium: 'panel-medium', hard: 'panel-hard' };
   const tabs = document.querySelectorAll('.tab-btn');
