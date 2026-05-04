@@ -1,0 +1,1953 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Spin School — Rotational Motion & Torque</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0b0e1a;
+      --surface: #131827;
+      --surface2: #1a2235;
+      --accent: #f7c948;
+      --accent2: #4af0c4;
+      --accent3: #f07aff;
+      --text: #e8eaf0;
+      --muted: #8892a4;
+      --easy: #4af0c4;
+      --medium: #f7c948;
+      --hard: #f07aff;
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 17px;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* ===== NAV ===== */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(11,14,26,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(247,201,72,0.15);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 2rem;
+      height: 60px;
+    }
+
+    .nav-logo {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 1.2rem;
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--accent); }
+
+    /* ===== HERO ===== */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 4rem 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+    }
+
+    .spinning-ring {
+      position: absolute;
+      border-radius: 50%;
+      border: 1px solid rgba(247,201,72,0.08);
+      animation: spin linear infinite;
+    }
+
+    @keyframes spin {
+      from { transform: translate(-50%,-50%) rotate(0deg); }
+      to   { transform: translate(-50%,-50%) rotate(360deg); }
+    }
+
+    .hero-content { position: relative; z-index: 1; max-width: 780px; }
+
+    .hero-tag {
+      display: inline-block;
+      background: rgba(247,201,72,0.12);
+      border: 1px solid rgba(247,201,72,0.3);
+      color: var(--accent);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 0.35rem 1rem;
+      border-radius: 999px;
+      margin-bottom: 1.5rem;
+    }
+
+    h1 {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: clamp(2.8rem, 7vw, 5rem);
+      line-height: 1.05;
+      margin-bottom: 1.2rem;
+    }
+
+    h1 .highlight { color: var(--accent); }
+
+    .hero-sub {
+      color: var(--muted);
+      font-size: 1.15rem;
+      margin-bottom: 2.5rem;
+      max-width: 520px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.8rem 2rem;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      transition: all 0.2s;
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #0b0e1a;
+    }
+
+    .btn-primary:hover { background: #ffe080; transform: translateY(-2px); }
+
+    .btn-outline {
+      border: 1px solid rgba(255,255,255,0.15);
+      color: var(--text);
+      background: transparent;
+    }
+
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* ===== SECTIONS ===== */
+    section { padding: 5rem 2rem; }
+
+    .container { max-width: 1100px; margin: 0 auto; }
+
+    .section-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.6rem;
+    }
+
+    h2 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 800;
+      margin-bottom: 1rem;
+      line-height: 1.15;
+    }
+
+    h3 {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-bottom: 0.7rem;
+    }
+
+    .lead {
+      color: var(--muted);
+      font-size: 1.05rem;
+      margin-bottom: 3rem;
+      max-width: 620px;
+    }
+
+    /* ===== CONCEPT CARDS ===== */
+    .concepts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: var(--radius);
+      padding: 2rem;
+      transition: border-color 0.2s, transform 0.2s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card:hover {
+      border-color: rgba(247,201,72,0.25);
+      transform: translateY(-3px);
+    }
+
+    .card-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .card p { color: var(--muted); font-size: 0.96rem; }
+
+    .formula-box {
+      background: var(--surface2);
+      border-left: 3px solid var(--accent);
+      border-radius: 8px;
+      padding: 0.8rem 1.2rem;
+      margin: 1rem 0;
+      font-family: 'Courier New', monospace;
+      font-size: 1rem;
+      color: var(--accent);
+    }
+
+    .analogy-box {
+      background: rgba(74,240,196,0.05);
+      border: 1px solid rgba(74,240,196,0.2);
+      border-radius: 10px;
+      padding: 1rem 1.2rem;
+      margin: 1rem 0;
+      font-size: 0.92rem;
+    }
+
+    .analogy-box strong { color: var(--accent2); }
+
+    /* ===== SVG DIAGRAM WRAPPERS ===== */
+    .diagram-wrap {
+      background: var(--surface);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: var(--radius);
+      padding: 2rem;
+      margin: 2rem 0;
+      text-align: center;
+    }
+
+    .diagram-wrap svg { max-width: 100%; }
+
+    .diagram-caption {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-top: 1rem;
+      font-style: italic;
+    }
+
+    /* ===== FORMULAS TABLE ===== */
+    .formula-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 2rem 0;
+    }
+
+    .formula-table th {
+      background: var(--surface2);
+      color: var(--accent);
+      font-family: 'Syne', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 0.8rem 1.2rem;
+      text-align: left;
+    }
+
+    .formula-table td {
+      padding: 0.9rem 1.2rem;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+      font-size: 0.95rem;
+    }
+
+    .formula-table tr:hover td { background: rgba(255,255,255,0.02); }
+
+    .mono { font-family: 'Courier New', monospace; color: var(--accent); }
+
+    /* ===== QUIZ SECTION ===== */
+    .quiz-tabs {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      padding: 0.5rem 1.4rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.1);
+      background: transparent;
+      color: var(--muted);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .tab-btn.active-easy  { background: rgba(74,240,196,0.1);  border-color: var(--easy);   color: var(--easy); }
+    .tab-btn.active-medium{ background: rgba(247,201,72,0.1);  border-color: var(--medium); color: var(--medium); }
+    .tab-btn.active-hard  { background: rgba(240,122,255,0.1); border-color: var(--hard);  color: var(--hard); }
+
+    .quiz-panel { display: none; }
+    .quiz-panel.active { display: block; }
+
+    .question-card {
+      background: var(--surface);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: var(--radius);
+      padding: 1.8rem;
+      margin-bottom: 1.2rem;
+      transition: border-color 0.2s;
+    }
+
+    .question-card:hover { border-color: rgba(255,255,255,0.12); }
+
+    .q-num {
+      display: inline-block;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-align: center;
+      line-height: 28px;
+      margin-right: 0.8rem;
+      flex-shrink: 0;
+    }
+
+    .q-num.easy   { background: rgba(74,240,196,0.15);  color: var(--easy); }
+    .q-num.medium { background: rgba(247,201,72,0.15);  color: var(--medium); }
+    .q-num.hard   { background: rgba(240,122,255,0.15); color: var(--hard); }
+
+    .q-row { display: flex; align-items: flex-start; margin-bottom: 1rem; }
+
+    .q-text { font-size: 1rem; padding-top: 2px; }
+
+    .answer-toggle {
+      background: transparent;
+      border: 1px solid rgba(255,255,255,0.1);
+      color: var(--muted);
+      padding: 0.4rem 1rem;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      font-family: 'DM Sans', sans-serif;
+      transition: all 0.2s;
+    }
+
+    .answer-toggle:hover { border-color: var(--accent); color: var(--accent); }
+
+    .answer-box {
+      display: none;
+      background: var(--surface2);
+      border-radius: 10px;
+      padding: 1.2rem;
+      margin-top: 1rem;
+      font-size: 0.95rem;
+      border-left: 3px solid var(--accent2);
+    }
+
+    .answer-box.shown { display: block; }
+    .answer-box strong { color: var(--accent2); }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: var(--surface);
+      border-top: 1px solid rgba(255,255,255,0.05);
+      text-align: center;
+      padding: 2.5rem 2rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    footer span { color: var(--accent); }
+
+    /* ===== DIVIDER ===== */
+    .section-divider {
+      width: 60px;
+      height: 3px;
+      background: var(--accent);
+      border-radius: 999px;
+      margin: 0 0 2rem;
+    }
+
+    /* ===== DESCRIPTIVE QUESTIONS ===== */
+    .desc-tabs {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .desc-tab-btn {
+      padding: 0.5rem 1.4rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.1);
+      background: transparent;
+      color: var(--muted);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .desc-tab-btn.active-easy   { background: rgba(74,240,196,0.1);  border-color: var(--easy);   color: var(--easy); }
+    .desc-tab-btn.active-medium { background: rgba(247,201,72,0.1);  border-color: var(--medium); color: var(--medium); }
+    .desc-tab-btn.active-hard   { background: rgba(240,122,255,0.1); border-color: var(--hard);  color: var(--hard); }
+
+    .desc-panel { display: none; }
+    .desc-panel.active { display: block; }
+
+    .desc-card {
+      background: var(--surface);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: var(--radius);
+      padding: 2rem;
+      margin-bottom: 1.5rem;
+      transition: border-color 0.2s;
+    }
+
+    .desc-card:hover { border-color: rgba(255,255,255,0.12); }
+
+    .desc-q-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .desc-q-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-size: 0.82rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .desc-q-num.easy   { background: rgba(74,240,196,0.15);  color: var(--easy); }
+    .desc-q-num.medium { background: rgba(247,201,72,0.15);  color: var(--medium); }
+    .desc-q-num.hard   { background: rgba(240,122,255,0.15); color: var(--hard); }
+
+    .desc-q-text {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text);
+      padding-top: 4px;
+      line-height: 1.5;
+    }
+
+    .desc-answer {
+      display: none;
+      background: var(--surface2);
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-top: 1rem;
+      font-size: 0.96rem;
+      line-height: 1.8;
+      border-left: 3px solid var(--accent2);
+    }
+
+    .desc-answer.shown { display: block; }
+
+    .desc-answer h4 {
+      font-family: 'Syne', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent2);
+      margin-bottom: 0.8rem;
+    }
+
+    .desc-answer p { color: var(--muted); margin-bottom: 0.7rem; }
+    .desc-answer p:last-child { margin-bottom: 0; }
+    .desc-answer strong { color: var(--text); }
+    .desc-answer em { color: var(--accent); font-style: normal; font-weight: 600; }
+
+    .desc-answer ul {
+      list-style: none;
+      padding: 0;
+      margin: 0.5rem 0;
+    }
+
+    .desc-answer ul li {
+      padding: 0.3rem 0 0.3rem 1.2rem;
+      position: relative;
+      color: var(--muted);
+    }
+
+    .desc-answer ul li::before {
+      content: '▸';
+      position: absolute;
+      left: 0;
+      color: var(--accent2);
+      font-size: 0.8rem;
+    }
+
+    .key-point {
+      background: rgba(247,201,72,0.06);
+      border: 1px solid rgba(247,201,72,0.15);
+      border-radius: 8px;
+      padding: 0.8rem 1rem;
+      margin-top: 0.8rem;
+      font-size: 0.9rem;
+      color: var(--accent);
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 640px) {
+      nav { padding: 0 1rem; }
+      .nav-links { gap: 1rem; }
+      .nav-links a { font-size: 0.8rem; }
+      section { padding: 3rem 1.2rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#hero">⚙ Spin School</a>
+  <ul class="nav-links">
+    <li><a href="#concepts">Concepts</a></li>
+    <li><a href="#formulas">Formulas</a></li>
+    <li><a href="#diagrams">Diagrams</a></li>
+    <li><a href="#quiz">Quiz</a></li>
+    <li><a href="#descriptive">Descriptive</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-bg">
+    <!-- Animated concentric rings -->
+    <div class="spinning-ring" style="width:300px;height:300px;left:50%;top:50%;animation-duration:20s;"></div>
+    <div class="spinning-ring" style="width:500px;height:500px;left:50%;top:50%;animation-duration:35s;animation-direction:reverse;"></div>
+    <div class="spinning-ring" style="width:700px;height:700px;left:50%;top:50%;animation-duration:55s;"></div>
+    <div class="spinning-ring" style="width:900px;height:900px;left:50%;top:50%;animation-duration:80s;animation-direction:reverse;"></div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-tag">High School Physics · Advanced Level</div>
+    <h1>Rotational Motion<br/>&amp; <span class="highlight">Torque</span></h1>
+    <p class="hero-sub">Everything spins — from bicycle wheels to planets. Master the physics of rotation and you master the universe. Explained simply, built deeply.</p>
+    <div class="btn-row">
+      <a href="#concepts" class="btn btn-primary">Start Learning</a>
+      <a href="#quiz" class="btn btn-outline">Jump to Quiz →</a>
+    </div>
+  </div>
+</section>
+
+<!-- CONCEPTS -->
+<section id="concepts" style="background: var(--surface);">
+  <div class="container">
+    <div class="section-label">Chapter Contents</div>
+    <h2>Core Concepts</h2>
+    <p class="lead">Every big idea, explained like you're 10 — with the real physics underneath.</p>
+    <div class="section-divider"></div>
+
+    <div class="concepts-grid">
+
+      <!-- 1: Angular Position -->
+      <div class="card">
+        <div class="card-icon" style="background:rgba(247,201,72,0.1);">🔄</div>
+        <h3>1. Angular Position (θ)</h3>
+        <p>Imagine a pizza slice. The angle of that slice — how wide it opens — is the angular position. We measure it in <strong>radians</strong>, not degrees.</p>
+        <div class="formula-box">θ (theta) — measured in radians (rad)<br/>2π radians = 360°</div>
+        <div class="analogy-box"><strong>🍕 Think of it like:</strong> A clock hand starting at 12. How far it has rotated from the start is its angular position.</div>
+      </div>
+
+      <!-- 2: Angular Velocity -->
+      <div class="card">
+        <div class="card-icon" style="background:rgba(74,240,196,0.1);">💨</div>
+        <h3>2. Angular Velocity (ω)</h3>
+        <p>Angular velocity tells us <em>how fast</em> something is spinning. Just like normal speed is "distance per second," angular velocity is "radians per second."</p>
+        <div class="formula-box">ω = Δθ / Δt<br/>(radians per second, rad/s)</div>
+        <div class="analogy-box"><strong>🎡 Think of it like:</strong> A merry-go-round spinning 2 full turns per second has a higher ω than one spinning half a turn per second.</div>
+      </div>
+
+      <!-- 3: Angular Acceleration -->
+      <div class="card">
+        <div class="card-icon" style="background:rgba(240,122,255,0.1);">🚀</div>
+        <h3>3. Angular Acceleration (α)</h3>
+        <p>Angular acceleration tells us how quickly the spin speed is <em>changing</em>. If a wheel speeds up its spinning, it has positive angular acceleration.</p>
+        <div class="formula-box">α = Δω / Δt<br/>(rad/s²)</div>
+        <div class="analogy-box"><strong>🚗 Think of it like:</strong> When you press the gas pedal, your car accelerates (speeds up). When a spinning top slows down, it has negative α.</div>
+      </div>
+
+      <!-- 4: Torque -->
+      <div class="card">
+        <div class="card-icon" style="background:rgba(247,201,72,0.1);">🔧</div>
+        <h3>4. Torque (τ)</h3>
+        <p>Torque is a <em>twisting force</em>. It's what causes things to rotate. The farther from the center you push, and the harder you push, the more torque you create.</p>
+        <div class="formula-box">τ = r × F × sin(θ)<br/>τ = r F sinθ (N·m)</div>
+        <div class="analogy-box"><strong>🚪 Think of it like:</strong> A door. Pushing near the hinges (close to center) is hard. Pushing at the door handle (far from hinges) is easy — that's more torque!</div>
+      </div>
+
+      <!-- 5: Moment of Inertia -->
+      <div class="card">
+        <div class="card-icon" style="background:rgba(74,240,196,0.1);">⚖️</div>
+        <h3>5. Moment of Inertia (I)</h3>
+        <p>Moment of inertia is the rotational version of mass. A heavy, spread-out object is harder to start spinning than a compact one. It's "rotational laziness."</p>
+        <div class="formula-box">I = Σ mr²<br/>Solid disk: I = ½MR²<br/>Hoop: I = MR²</div>
+        <div class="analogy-box"><strong>🤸 Think of it like:</strong> A figure skater pulls arms in → spins faster (smaller I). Arms out → spins slower (bigger I). Same person, different shape!</div>
+      </div>
+
+      <!-- 6: Newton's 2nd Law for Rotation -->
+      <div class="card">
+        <div class="card-icon" style="background:rgba(240,122,255,0.1);">⚡</div>
+        <h3>6. Newton's 2nd Law (Rotation)</h3>
+        <p>Just like F = ma for linear motion, rotational motion has its own version. Net torque equals moment of inertia times angular acceleration.</p>
+        <div class="formula-box">τ_net = I × α<br/>(Rotational F = ma)</div>
+        <div class="analogy-box"><strong>🎯 Think of it like:</strong> A big heavy wheel (large I) needs a lot of torque to accelerate. A small light wheel (small I) starts spinning easily.</div>
+      </div>
+
+      <!-- 7: Angular Momentum -->
+      <div class="card">
+        <div class="card-icon" style="background:rgba(247,201,72,0.1);">🌀</div>
+        <h3>7. Angular Momentum (L)</h3>
+        <p>Angular momentum is the "rotational inertia in motion." It tells us how hard it is to stop something spinning. It is <em>conserved</em> when no external torque acts.</p>
+        <div class="formula-box">L = I × ω<br/>(kg·m²/s)</div>
+        <div class="analogy-box"><strong>🌍 Think of it like:</strong> Earth has been spinning for 4.5 billion years — no external torque stops it, so its angular momentum is conserved!</div>
+      </div>
+
+      <!-- 8: Conservation of Angular Momentum -->
+      <div class="card">
+        <div class="card-icon" style="background:rgba(74,240,196,0.1);">♻️</div>
+        <h3>8. Conservation of Angular Momentum</h3>
+        <p>When no outside torque acts on a system, total angular momentum stays the same. If I changes, ω changes to compensate. This is one of nature's deepest laws.</p>
+        <div class="formula-box">L_initial = L_final<br/>I₁ω₁ = I₂ω₂</div>
+        <div class="analogy-box"><strong>🤸 Think of it like:</strong> The figure skater again! Pulling arms in shrinks I, so ω must get bigger to keep L the same. Spin faster = arms in.</div>
+      </div>
+
+      <!-- 9: Rotational Kinetic Energy -->
+      <div class="card">
+        <div class="card-icon" style="background:rgba(240,122,255,0.1);">⚡</div>
+        <h3>9. Rotational Kinetic Energy (KE_rot)</h3>
+        <p>A spinning object has kinetic energy just like a moving car. We call it rotational kinetic energy. Rolling objects have BOTH linear and rotational KE.</p>
+        <div class="formula-box">KE_rot = ½ I ω²<br/>KE_total = ½mv² + ½Iω²</div>
+        <div class="analogy-box"><strong>🎳 Think of it like:</strong> A bowling ball rolling down a lane has energy from moving forward AND from spinning. Both matter!</div>
+      </div>
+
+      <!-- 10: Linear ↔ Angular Relationships -->
+      <div class="card">
+        <div class="card-icon" style="background:rgba(247,201,72,0.1);">🔗</div>
+        <h3>10. Linear ↔ Rotational Relationships</h3>
+        <p>Every linear quantity has a rotational twin. They're connected through the radius r. Knowing one side lets you find the other.</p>
+        <div class="formula-box">s = rθ &nbsp;|&nbsp; v = rω &nbsp;|&nbsp; a = rα</div>
+        <div class="analogy-box"><strong>🚲 Think of it like:</strong> The outer edge of a bicycle wheel travels farther than the inner part — because it's at larger r. Same ω, larger v at bigger radius.</div>
+      </div>
+
+      <!-- 11: Rolling Without Slipping -->
+      <div class="card">
+        <div class="card-icon" style="background:rgba(74,240,196,0.1);">🎡</div>
+        <h3>11. Rolling Without Slipping</h3>
+        <p>When a wheel rolls without sliding, its speed of rolling equals the rotational speed times the radius. The contact point with the ground has zero velocity.</p>
+        <div class="formula-box">v_cm = R × ω<br/>a_cm = R × α</div>
+        <div class="analogy-box"><strong>🚗 Think of it like:</strong> Car tires rolling normally — the tire isn't skidding, so every bit of tire that touches road is momentarily at rest.</div>
+      </div>
+
+      <!-- 12: Static Equilibrium & Torque Balance -->
+      <div class="card">
+        <div class="card-icon" style="background:rgba(240,122,255,0.1);">⚖️</div>
+        <h3>12. Static Equilibrium</h3>
+        <p>An object in rotational equilibrium has ALL torques cancel out. Clockwise torques equal counterclockwise torques. This is how bridges, seesaws, and cranes balance.</p>
+        <div class="formula-box">Στ = 0 (rotational)<br/>ΣF = 0 (linear)</div>
+        <div class="analogy-box"><strong>🪂 Think of it like:</strong> A seesaw is balanced when a heavy kid sits close to center and a light kid sits far from center — torques balance!</div>
+      </div>
+
+    </div><!-- end grid -->
+  </div>
+</section>
+
+<!-- DIAGRAMS -->
+<section id="diagrams">
+  <div class="container">
+    <div class="section-label">Visual Learning</div>
+    <h2>Diagrams &amp; Visuals</h2>
+    <p class="lead">Physics is visual. Study these carefully — they're built from the real physics.</p>
+    <div class="section-divider"></div>
+
+    <!-- Diagram 1: Torque on a wrench -->
+    <div class="diagram-wrap">
+      <h3 style="text-align:left;margin-bottom:1.5rem;">Torque: Wrench on a Bolt</h3>
+      <svg viewBox="0 0 700 280" xmlns="http://www.w3.org/2000/svg" font-family="DM Sans, sans-serif">
+        <!-- Bolt center -->
+        <circle cx="200" cy="140" r="22" fill="#f7c948" opacity="0.9"/>
+        <circle cx="200" cy="140" r="10" fill="#0b0e1a"/>
+        <text x="200" y="195" text-anchor="middle" fill="#f7c948" font-size="13" font-weight="600">Bolt (pivot)</text>
+
+        <!-- Wrench handle -->
+        <rect x="220" y="130" width="300" height="20" rx="8" fill="#1a2235" stroke="#4af0c4" stroke-width="2"/>
+        <text x="370" y="120" text-anchor="middle" fill="#4af0c4" font-size="13">Wrench handle (r = 0.3 m)</text>
+
+        <!-- Force arrow -->
+        <line x1="520" y1="140" x2="520" y2="220" stroke="#f07aff" stroke-width="3" marker-end="url(#arrowPurple)"/>
+        <text x="545" y="185" fill="#f07aff" font-size="13" font-weight="600">F = 50 N</text>
+
+        <!-- r arrow -->
+        <line x1="200" y1="100" x2="520" y2="100" stroke="#f7c948" stroke-width="1.5" stroke-dasharray="6,4" marker-end="url(#arrowGold)"/>
+        <text x="360" y="92" text-anchor="middle" fill="#f7c948" font-size="12">r = 0.3 m</text>
+
+        <!-- Torque annotation -->
+        <rect x="420" y="228" width="240" height="38" rx="8" fill="rgba(240,122,255,0.1)" stroke="rgba(240,122,255,0.3)"/>
+        <text x="540" y="249" text-anchor="middle" fill="#f07aff" font-size="13" font-weight="700">τ = r × F = 0.3 × 50 = 15 N·m</text>
+
+        <!-- Curved rotation arrow -->
+        <path d="M 175 115 A 40 40 0 0 0 175 165" stroke="#4af0c4" stroke-width="2" fill="none" stroke-dasharray="5,3" marker-end="url(#arrowCyan)"/>
+        <text x="135" y="145" fill="#4af0c4" font-size="12">Rotation</text>
+
+        <!-- Arrow markers -->
+        <defs>
+          <marker id="arrowPurple" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+            <path d="M0,0 L0,6 L8,3 z" fill="#f07aff"/>
+          </marker>
+          <marker id="arrowGold" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+            <path d="M0,0 L0,6 L8,3 z" fill="#f7c948"/>
+          </marker>
+          <marker id="arrowCyan" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+            <path d="M0,0 L0,6 L8,3 z" fill="#4af0c4"/>
+          </marker>
+        </defs>
+      </svg>
+      <p class="diagram-caption">Torque = Force × Moment Arm. The longer the handle, the easier to turn the bolt (more torque for the same force).</p>
+    </div>
+
+    <!-- Diagram 2: Angular Quantities on a Circle -->
+    <div class="diagram-wrap">
+      <h3 style="text-align:left;margin-bottom:1.5rem;">Angular Position, Velocity &amp; Arc Length</h3>
+      <svg viewBox="0 0 700 320" xmlns="http://www.w3.org/2000/svg" font-family="DM Sans, sans-serif">
+        <defs>
+          <marker id="a1" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#f7c948"/></marker>
+          <marker id="a2" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#4af0c4"/></marker>
+          <marker id="a3" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#f07aff"/></marker>
+        </defs>
+
+        <!-- Main circle -->
+        <circle cx="280" cy="160" r="120" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="2"/>
+        <circle cx="280" cy="160" r="2" fill="#f7c948"/>
+
+        <!-- Radius line -->
+        <line x1="280" y1="160" x2="400" y2="160" stroke="#f7c948" stroke-width="2.5" marker-end="url(#a1)"/>
+        <text x="340" y="150" fill="#f7c948" font-size="13" font-weight="600">r</text>
+
+        <!-- Rotating radius at angle -->
+        <line x1="280" y1="160" x2="364" y2="60" stroke="#4af0c4" stroke-width="2.5" marker-end="url(#a2)"/>
+        <text x="348" y="95" fill="#4af0c4" font-size="13" font-weight="600">r</text>
+
+        <!-- Arc s -->
+        <path d="M 400 160 A 120 120 0 0 0 364 60" stroke="#f07aff" stroke-width="3" fill="none"/>
+        <text x="420" y="115" fill="#f07aff" font-size="13" font-weight="600">s = rθ</text>
+
+        <!-- Angle theta -->
+        <path d="M 310 160 A 30 30 0 0 0 296 130" stroke="#f7c948" stroke-width="1.5" fill="none"/>
+        <text x="318" y="145" fill="#f7c948" font-size="14" font-weight="700">θ</text>
+
+        <!-- Center dot -->
+        <circle cx="280" cy="160" r="5" fill="#f7c948"/>
+        <text x="255" y="178" fill="#f7c948" font-size="12">Center</text>
+
+        <!-- Velocity vector tangent -->
+        <line x1="364" y1="60" x2="414" y2="38" stroke="#4af0c4" stroke-width="2" stroke-dasharray="5,3" marker-end="url(#a2)"/>
+        <text x="420" y="35" fill="#4af0c4" font-size="12">v = rω (tangential)</text>
+
+        <!-- Legend -->
+        <rect x="490" y="180" width="190" height="110" rx="10" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.08)"/>
+        <text x="585" y="205" text-anchor="middle" fill="#e8eaf0" font-size="12" font-weight="700">Key Relationships</text>
+        <text x="510" y="228" fill="#f7c948" font-size="12">s = rθ  (arc length)</text>
+        <text x="510" y="250" fill="#4af0c4" font-size="12">v = rω  (tangential speed)</text>
+        <text x="510" y="272" fill="#f07aff" font-size="12">a = rα  (tangential accel.)</text>
+      </svg>
+      <p class="diagram-caption">The arc length s, tangential velocity v, and tangential acceleration a all depend on the radius r and their angular counterparts.</p>
+    </div>
+
+    <!-- Diagram 3: Moment of Inertia Comparison -->
+    <div class="diagram-wrap">
+      <h3 style="text-align:left;margin-bottom:1.5rem;">Moment of Inertia: Different Shapes</h3>
+      <svg viewBox="0 0 700 280" xmlns="http://www.w3.org/2000/svg" font-family="DM Sans, sans-serif">
+        <!-- Solid Disk -->
+        <circle cx="120" cy="120" r="70" fill="rgba(247,201,72,0.15)" stroke="#f7c948" stroke-width="2"/>
+        <circle cx="120" cy="120" r="5" fill="#f7c948"/>
+        <!-- Mass dots distributed throughout -->
+        <circle cx="100" cy="100" r="3" fill="#f7c948" opacity="0.5"/>
+        <circle cx="140" cy="100" r="3" fill="#f7c948" opacity="0.5"/>
+        <circle cx="120" cy="80" r="3" fill="#f7c948" opacity="0.5"/>
+        <circle cx="90" cy="130" r="3" fill="#f7c948" opacity="0.5"/>
+        <circle cx="150" cy="130" r="3" fill="#f7c948" opacity="0.5"/>
+        <circle cx="120" cy="150" r="3" fill="#f7c948" opacity="0.5"/>
+        <text x="120" y="215" text-anchor="middle" fill="#f7c948" font-size="13" font-weight="700">Solid Disk</text>
+        <text x="120" y="235" text-anchor="middle" fill="#f7c948" font-size="12">I = ½MR²</text>
+        <text x="120" y="255" text-anchor="middle" fill="#8892a4" font-size="11">Mass spread throughout</text>
+
+        <!-- Hoop -->
+        <circle cx="350" cy="120" r="70" fill="none" stroke="#4af0c4" stroke-width="12" opacity="0.8"/>
+        <circle cx="350" cy="120" r="5" fill="#4af0c4"/>
+        <text x="350" y="215" text-anchor="middle" fill="#4af0c4" font-size="13" font-weight="700">Hollow Hoop</text>
+        <text x="350" y="235" text-anchor="middle" fill="#4af0c4" font-size="12">I = MR²</text>
+        <text x="350" y="255" text-anchor="middle" fill="#8892a4" font-size="11">Mass all at rim → harder to spin</text>
+
+        <!-- Solid Sphere -->
+        <circle cx="580" cy="120" r="70" fill="rgba(240,122,255,0.12)" stroke="#f07aff" stroke-width="2"/>
+        <ellipse cx="580" cy="120" rx="70" ry="20" fill="none" stroke="#f07aff" stroke-width="1" stroke-dasharray="4,3" opacity="0.5"/>
+        <circle cx="580" cy="120" r="5" fill="#f07aff"/>
+        <text x="580" y="215" text-anchor="middle" fill="#f07aff" font-size="13" font-weight="700">Solid Sphere</text>
+        <text x="580" y="235" text-anchor="middle" fill="#f07aff" font-size="12">I = ⅖MR²</text>
+        <text x="580" y="255" text-anchor="middle" fill="#8892a4" font-size="11">Less I than disk for same mass</text>
+      </svg>
+      <p class="diagram-caption">Mass distributed farther from the center → larger I → harder to start or stop spinning. The hoop (all mass at edge) has the largest I for same M and R.</p>
+    </div>
+
+    <!-- Diagram 4: Seesaw Torque Balance -->
+    <div class="diagram-wrap">
+      <h3 style="text-align:left;margin-bottom:1.5rem;">Static Equilibrium: Seesaw</h3>
+      <svg viewBox="0 0 700 260" xmlns="http://www.w3.org/2000/svg" font-family="DM Sans, sans-serif">
+        <defs>
+          <marker id="b1" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#4af0c4"/></marker>
+          <marker id="b2" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#f07aff"/></marker>
+        </defs>
+
+        <!-- Plank -->
+        <rect x="100" y="130" width="500" height="14" rx="4" fill="#1a2235" stroke="rgba(255,255,255,0.15)" stroke-width="1.5"/>
+
+        <!-- Pivot triangle -->
+        <polygon points="350,144 320,190 380,190" fill="#f7c948" opacity="0.7"/>
+        <text x="350" y="210" text-anchor="middle" fill="#f7c948" font-size="12">Pivot</text>
+
+        <!-- Heavy kid left -->
+        <rect x="145" y="90" width="50" height="40" rx="8" fill="rgba(74,240,196,0.15)" stroke="#4af0c4" stroke-width="2"/>
+        <text x="170" y="115" text-anchor="middle" fill="#4af0c4" font-size="13" font-weight="700">80 kg</text>
+        <line x1="170" y1="130" x2="170" y2="175" stroke="#4af0c4" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#b1)"/>
+
+        <!-- Light kid right -->
+        <rect x="505" y="90" width="50" height="40" rx="8" fill="rgba(240,122,255,0.15)" stroke="#f07aff" stroke-width="2"/>
+        <text x="530" y="115" text-anchor="middle" fill="#f07aff" font-size="13" font-weight="700">40 kg</text>
+        <line x1="530" y1="130" x2="530" y2="175" stroke="#f07aff" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#b2)"/>
+
+        <!-- Distance markers -->
+        <line x1="170" y1="220" x2="350" y2="220" stroke="#4af0c4" stroke-width="1.5"/>
+        <text x="260" y="240" text-anchor="middle" fill="#4af0c4" font-size="12">r₁ = 1.8 m</text>
+
+        <line x1="350" y1="220" x2="530" y2="220" stroke="#f07aff" stroke-width="1.5"/>
+        <text x="440" y="240" text-anchor="middle" fill="#f07aff" font-size="12">r₂ = 3.6 m</text>
+
+        <!-- Torque equations -->
+        <text x="350" y="30" text-anchor="middle" fill="#e8eaf0" font-size="13" font-weight="600">τ₁ = 80×9.8×1.8 = 1411 N·m ↺</text>
+        <text x="350" y="55" text-anchor="middle" fill="#e8eaf0" font-size="13" font-weight="600">τ₂ = 40×9.8×3.6 = 1411 N·m ↻</text>
+        <text x="350" y="80" text-anchor="middle" fill="#f7c948" font-size="14" font-weight="700">✓ Balanced! Στ = 0</text>
+      </svg>
+      <p class="diagram-caption">The heavy child (80 kg) sits closer to the pivot; the lighter child (40 kg) sits twice as far. The torques balance exactly — the seesaw is in rotational equilibrium.</p>
+    </div>
+
+    <!-- Diagram 5: Angular Momentum Conservation -->
+    <div class="diagram-wrap">
+      <h3 style="text-align:left;margin-bottom:1.5rem;">Conservation of Angular Momentum: Figure Skater</h3>
+      <svg viewBox="0 0 700 240" xmlns="http://www.w3.org/2000/svg" font-family="DM Sans, sans-serif">
+        <!-- Skater 1: arms out (slow) -->
+        <!-- Body -->
+        <ellipse cx="180" cy="130" rx="20" ry="40" fill="rgba(74,240,196,0.15)" stroke="#4af0c4" stroke-width="2"/>
+        <!-- Arms out -->
+        <line x1="160" y1="115" x2="80" y2="100" stroke="#4af0c4" stroke-width="3"/>
+        <line x1="200" y1="115" x2="280" y2="100" stroke="#4af0c4" stroke-width="3"/>
+        <!-- Head -->
+        <circle cx="180" cy="83" r="18" fill="rgba(74,240,196,0.15)" stroke="#4af0c4" stroke-width="2"/>
+        <!-- Spin arrow slow -->
+        <path d="M 130 165 A 60 30 0 0 1 230 165" stroke="#4af0c4" stroke-width="2" fill="none" stroke-dasharray="5,4" marker-end="url(#c1)"/>
+        <text x="180" y="205" text-anchor="middle" fill="#4af0c4" font-size="12">ω₁ = slow</text>
+        <text x="180" y="222" text-anchor="middle" fill="#8892a4" font-size="11">I₁ = large (arms out)</text>
+
+        <defs>
+          <marker id="c1" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#4af0c4"/></marker>
+          <marker id="c2" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#f07aff"/></marker>
+        </defs>
+
+        <!-- Arrow in middle -->
+        <text x="350" y="130" text-anchor="middle" fill="#f7c948" font-size="30">→</text>
+        <text x="350" y="158" text-anchor="middle" fill="#f7c948" font-size="11">pulls arms in</text>
+        <text x="350" y="80" text-anchor="middle" fill="#f7c948" font-size="12" font-weight="700">L = I₁ω₁ = I₂ω₂</text>
+
+        <!-- Skater 2: arms in (fast) -->
+        <ellipse cx="520" cy="130" rx="20" ry="40" fill="rgba(240,122,255,0.15)" stroke="#f07aff" stroke-width="2"/>
+        <!-- Arms tucked in -->
+        <line x1="500" y1="115" x2="475" y2="108" stroke="#f07aff" stroke-width="3"/>
+        <line x1="540" y1="115" x2="565" y2="108" stroke="#f07aff" stroke-width="3"/>
+        <!-- Head -->
+        <circle cx="520" cy="83" r="18" fill="rgba(240,122,255,0.15)" stroke="#f07aff" stroke-width="2"/>
+        <!-- Spin arrow fast (multiple arcs) -->
+        <path d="M 480 160 A 48 24 0 0 1 560 160" stroke="#f07aff" stroke-width="2" fill="none" stroke-dasharray="4,3" marker-end="url(#c2)"/>
+        <text x="520" y="205" text-anchor="middle" fill="#f07aff" font-size="12">ω₂ = FAST</text>
+        <text x="520" y="222" text-anchor="middle" fill="#8892a4" font-size="11">I₂ = small (arms in)</text>
+      </svg>
+      <p class="diagram-caption">When the skater pulls arms in, moment of inertia I decreases. To keep L constant, angular velocity ω must increase — the skater spins faster!</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- FORMULAS REFERENCE -->
+<section id="formulas" style="background: var(--surface);">
+  <div class="container">
+    <div class="section-label">Quick Reference</div>
+    <h2>All the Formulas You Need</h2>
+    <p class="lead">Organized for exam review. Know these cold.</p>
+    <div class="section-divider"></div>
+
+    <table class="formula-table">
+      <thead>
+        <tr>
+          <th>Quantity</th>
+          <th>Symbol</th>
+          <th>Formula</th>
+          <th>Units</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Angular Position</td><td class="mono">θ</td><td class="mono">θ = s / r</td><td>rad</td></tr>
+        <tr><td>Angular Velocity</td><td class="mono">ω</td><td class="mono">ω = Δθ / Δt</td><td>rad/s</td></tr>
+        <tr><td>Angular Acceleration</td><td class="mono">α</td><td class="mono">α = Δω / Δt</td><td>rad/s²</td></tr>
+        <tr><td>Arc Length</td><td class="mono">s</td><td class="mono">s = rθ</td><td>m</td></tr>
+        <tr><td>Tangential Velocity</td><td class="mono">v_t</td><td class="mono">v = rω</td><td>m/s</td></tr>
+        <tr><td>Tangential Acceleration</td><td class="mono">a_t</td><td class="mono">a_t = rα</td><td>m/s²</td></tr>
+        <tr><td>Centripetal Acceleration</td><td class="mono">a_c</td><td class="mono">a_c = v²/r = ω²r</td><td>m/s²</td></tr>
+        <tr><td>Torque</td><td class="mono">τ</td><td class="mono">τ = rF sinθ</td><td>N·m</td></tr>
+        <tr><td>Moment of Inertia (point)</td><td class="mono">I</td><td class="mono">I = mr²</td><td>kg·m²</td></tr>
+        <tr><td>Moment of Inertia (solid disk)</td><td class="mono">I</td><td class="mono">I = ½MR²</td><td>kg·m²</td></tr>
+        <tr><td>Moment of Inertia (hoop)</td><td class="mono">I</td><td class="mono">I = MR²</td><td>kg·m²</td></tr>
+        <tr><td>Moment of Inertia (solid sphere)</td><td class="mono">I</td><td class="mono">I = ⅖MR²</td><td>kg·m²</td></tr>
+        <tr><td>Moment of Inertia (rod, center)</td><td class="mono">I</td><td class="mono">I = (1/12)ML²</td><td>kg·m²</td></tr>
+        <tr><td>Newton's 2nd (rotation)</td><td class="mono">τ_net</td><td class="mono">τ_net = Iα</td><td>N·m</td></tr>
+        <tr><td>Angular Momentum</td><td class="mono">L</td><td class="mono">L = Iω</td><td>kg·m²/s</td></tr>
+        <tr><td>Conservation of L</td><td>—</td><td class="mono">I₁ω₁ = I₂ω₂</td><td>—</td></tr>
+        <tr><td>Rotational KE</td><td class="mono">KE_rot</td><td class="mono">KE = ½Iω²</td><td>J</td></tr>
+        <tr><td>Work by torque</td><td class="mono">W</td><td class="mono">W = τ · Δθ</td><td>J</td></tr>
+        <tr><td>Power (rotation)</td><td class="mono">P</td><td class="mono">P = τω</td><td>W</td></tr>
+        <tr><td>Rolling condition</td><td>—</td><td class="mono">v_cm = Rω</td><td>—</td></tr>
+      </tbody>
+    </table>
+
+    <!-- Kinematic equations -->
+    <h3 style="margin-top:2.5rem;margin-bottom:1rem;">Rotational Kinematics (constant α)</h3>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1rem;">
+      <div class="formula-box">ω = ω₀ + αt</div>
+      <div class="formula-box">θ = ω₀t + ½αt²</div>
+      <div class="formula-box">ω² = ω₀² + 2αθ</div>
+      <div class="formula-box">θ = ½(ω₀ + ω)t</div>
+    </div>
+    <p style="color:var(--muted);font-size:0.9rem;margin-top:1rem;">These are identical in form to linear kinematics (v = v₀ + at, etc.) — just swap x→θ, v→ω, a→α.</p>
+  </div>
+</section>
+
+<!-- QUIZ -->
+<section id="quiz">
+  <div class="container">
+    <div class="section-label">Practice Problems</div>
+    <h2>30 Questions — 3 Levels</h2>
+    <p class="lead">Click "Show Answer" after you've tried each problem. No peeking early!</p>
+    <div class="section-divider"></div>
+
+    <div class="quiz-tabs">
+      <button class="tab-btn active-easy" onclick="switchTab('easy')">🟢 Easy (10)</button>
+      <button class="tab-btn" onclick="switchTab('medium')">🟡 Medium (10)</button>
+      <button class="tab-btn" onclick="switchTab('hard')">🔴 Advanced (10)</button>
+    </div>
+
+    <!-- EASY -->
+    <div class="quiz-panel active" id="panel-easy">
+
+      <div class="question-card">
+        <div class="q-row"><span class="q-num easy">1</span><span class="q-text">What is 180° expressed in radians?</span></div>
+        <button class="answer-toggle" onclick="toggleAns(this)">Show Answer</button>
+        <div class="answer-box"><strong>Answer:</strong> π radians (≈ 3.14159 rad)<br/><em>Use: radians = degrees × (π/180) → 180 × π/180 = π</em></div>
+      </div>
+
+      <div class="question-card">
+        <div class="q-row"><span class="q-num easy">2</span><span class="q-text">A wheel completes 5 full rotations. What is its angular displacement in radians?</span></div>
+        <button class="answer-toggle" onclick="toggleAns(this)">Show Answer</button>
+        <div class="answer-box"><strong>Answer:</strong> θ = 5 × 2π = 10π ≈ 31.4 rad<br/><em>One full rotation = 2π rad</em></div>
+      </div>
+
+      <div class="question-card">
+        <div class="q-row"><span class="q-num easy">3</span><span class="q-text">A wheel spins at 4 rad/s. What is its angular velocity in RPM (revolutions per minute)?</span></div>
+        <button class="answer-toggle" onclick="toggleAns(this)">Show Answer</button>
+        <div class="answer-box"><strong>Answer:</strong> RPM = (4 rad/s) × (1 rev / 2π rad) × 60 s/min ≈ <strong>38.2 RPM</strong></div>
+      </div>
+
+      <div class="question-card">
+        <div class="q-row"><span class="q-num easy">4</span><span class="q-text">A door handle is 0.8 m from the hinge. You push with 10 N perpendicular to the door. What is the torque?</span></div>
+        <button class="answer-toggle" onclick="toggleAns(this)">Show Answer</button>
+        <div class="answer-box"><strong>Answer:</strong> τ = r × F × sin(90°) = 0.8 × 10 × 1 = <strong>8 N·m</strong><br/><em>Force perpendicular to lever arm → sin(90°) = 1</em></div>
+      </div>
+
+      <div class="question-card">
+        <div class="q-row"><span class="q-num easy">5</span><span class="q-text">What is the moment of inertia of a 2 kg point mass located 3 m from the rotation axis?</span></div>
+        <button class="answer-toggle" onclick="toggleAns(this)">Show Answer</button>
+        <div class="answer-box"><strong>Answer:</strong> I = mr² = 2 × 3² = 2 × 9 = <strong>18 kg·m²</strong></div>
+      </div>
+
+      <div class="question-card">
+        <div class="q-row"><span class="q-num easy">6</span><span class="q-text">A rotating object starts from rest and reaches 10 rad/s in 5 seconds. What is its angular acceleration?</span></div>
+        <button class="answer-toggle" onclick="toggleAns(this)">Show Answer</button>
+        <div class="answer-box"><strong>Answer:</strong> α = Δω / Δt = (10 − 0) / 5 = <strong>2 rad/s²</strong></div>
+      </div>
+
+      <div class="question-card">
+        <div class="q-row"><span class="q-num easy">7</span><span class="q-text">A solid disk has mass 4 kg and radius 0.5 m. What is its moment of inertia?</span></div>
+        <button class="answer-toggle" onclick="toggleAns(this)">Show Answer</button>
+        <div class="answer-box"><strong>Answer:</strong> I = ½MR² = ½ × 4 × 0.5² = ½ × 4 × 0.25 = <strong>0.5 kg·m²</strong></div>
+      </div>
+
+      <div class="question-card">
+        <div class="q-row"><span class="q-num easy">8</span><span class="q-text">A wheel of radius 0.4 m spins at ω = 5 rad/s. What is the tangential speed of a point on its rim?</span></div>
+        <button class="answer-toggle" onclick="toggleAns(this)">Show Answer</button>
+        <div class="answer-box"><strong>Answer:</strong> v = rω = 0.4 × 5 = <strong>2 m/s</strong></div>
+      </div>
+
+      <div class="question-card">
+        <div class="q-row"><span class="q-num easy">9</span><span class="q-text">State the Law of Conservation of Angular Momentum in one sentence.</span></div>
+        <button class="answer-toggle" onclick="toggleAns(this)">Show Answer</button>
+        <div class="answer-box"><strong>Answer:</strong> When no net external torque acts on a system, the total angular momentum of that system remains constant (L = Iω = constant).</div>
+      </div>
+
+      <div class="question-card">
+        <div class="q-row"><span class="q-num easy">10</span><span class="q-text">A net torque of 6 N·m acts on an object with moment of inertia 3 kg·m². What is its angular acceleration?</span></div>
+        <button class="answer-toggle" onclick="toggleAns(this)">Show Answer</button>
+        <div class="answer-box"><strong>Answer:</strong> τ = Iα → α = τ/I = 6/3 = <strong>2 rad/s²</strong></div>
+      </div>
+
+    </div><!-- end easy -->
+
+    <!-- MEDIUM -->
+    <div class="quiz-panel" id="panel-medium">
+
+      <div class="question-card">
+        <div class="q-row"><span class="q-num medium">1</span><span class="q-text">A 50 kg child sits 2 m from the center of a seesaw. Where must a 25 kg child sit to balance it?</span></div>
+        <button class="answer-toggle" onclick="toggleAns(this)">Show Answer</button>
+        <div class="answer-box"><strong>Answer:</strong> For equilibrium: τ₁ = τ₂<br/>50 × g × 2 = 25 × g × r₂<br/>100 = 25r₂ → r₂ = <strong>4 m from center</strong></div>
+      </div>
+
+      <div class="question-card">
+        <div class="q-row"><span class="q-num medium">2</span><span class="q-text">A figure skater with I = 4 kg·m² spins at ω = 2 rad/s. She pulls in her arms, reducing I to 1 kg·m². What is her new ω?</span></div>
+        <button class="answer-toggle" onclick="toggleAns(this)">Show Answer</button>
+        <div class="answer-box"><strong>Answer:</strong> Conservation of L: I₁ω₁ = I₂ω₂<br/>4 × 2 = 1 × ω₂ → ω₂ = 8/1 = <strong>8 rad/s</strong></div>
+      </div>
+
+      <div class="question-card">
+        <div class="q-row"><span class="q-num medium">3</span><span class="q-text">A solid disk (I = ½MR²) and a hoop (I = MR²) of equal mass and radius roll down a ramp from rest. Which reaches the bottom first and why?</span></div>
+        <button class="answer-toggle" onclick="toggleAns(this)">Show Answer</button>
+        <div class="answer-box"><strong>Answer:</strong> The <strong>solid disk</strong> reaches the bottom first. It has smaller I (½MR² vs MR²), so less energy goes into rotation and more into translational motion — it accelerates faster down the ramp.</div>
+      </div>
+
+      <div class="question-card">
+        <div class="q-row"><span class="q-num medium">4</span><span class="q-text">A wheel (I = 2 kg·m²) starts from rest and a net torque of 4 N·m acts on it for 3 seconds. Find: (a) α, (b) ω after 3 s, (c) θ rotated.</span></div>
+        <button class="answer-toggle" onclick="toggleAns(this)">Show Answer</button>
+        <div class="answer-box">
+          <strong>(a)</strong> α = τ/I = 4/2 = <strong>2 rad/s²</strong><br/>
+          <strong>(b)</strong> ω = ω₀ + αt = 0 + 2×3 = <strong>6 rad/s</strong><br/>
+          <strong>(c)</strong> θ = ½αt² = ½ × 2 × 9 = <strong>9 rad</strong>
+        </div>
+      </div>
+
+      <div class="question-card">
+        <div class="q-row"><span class="q-num medium">5</span><span class="q-text">A force of 20 N is applied at 30° to a wrench handle 0.5 m long. Calculate the torque produced.</span></div>
+        <button class="answer-toggle" onclick="toggleAns(this)">Show Answer</button>
+        <div class="answer-box"><strong>Answer:</strong> τ = rF sinθ = 0.5 × 20 × sin(30°) = 0.5 × 20 × 0.5 = <strong>5 N·m</strong></div>
+      </div>
+
+      <div class="question-card">
+        <div class="q-row"><span class="q-num medium">6</span><span class="q-text">Calculate the rotational kinetic energy of a solid disk (M = 3 kg, R = 0.4 m) spinning at 10 rad/s.</span></div>
+        <button class="answer-toggle" onclick="toggleAns(this)">Show Answer</button>
+        <div class="answer-box">
+          I = ½MR² = ½ × 3 × 0.16 = 0.24 kg·m²<br/>
+          KE = ½Iω² = ½ × 0.24 × 100 = <strong>12 J</strong>
+        </div>
+      </div>
+
+      <div class="question-card">
+        <div class="q-row"><span class="q-num medium">7</span><span class="q-text">A 2 m uniform rod (mass 6 kg) rotates about one end. What is its moment of inertia? (Hint: rod about end = ⅓ML²)</span></div>
+        <button class="answer-toggle" onclick="toggleAns(this)">Show Answer</button>
+        <div class="answer-box"><strong>Answer:</strong> I = ⅓ML² = ⅓ × 6 × 4 = <strong>8 kg·m²</strong></div>
+      </div>
+
+      <div class="question-card">
+        <div class="q-row"><span class="q-num medium">8</span><span class="q-text">A bicycle wheel (radius 0.35 m) rolls without slipping at v_cm = 7 m/s. What is its angular velocity?</span></div>
+        <button class="answer-toggle" onclick="toggleAns(this)">Show Answer</button>
+        <div class="answer-box"><strong>Answer:</strong> v_cm = Rω → ω = v/R = 7/0.35 = <strong>20 rad/s</strong></div>
+      </div>
+
+      <div class="question-card">
+        <div class="q-row"><span class="q-num medium">9</span><span class="q-text">Two point masses, 3 kg at 2 m and 5 kg at 1 m from axis, rotate together. Find total I and angular momentum if ω = 4 rad/s.</span></div>
+        <button class="answer-toggle" onclick="toggleAns(this)">Show Answer</button>
+        <div class="answer-box">
+          I = m₁r₁² + m₂r₂² = 3×4 + 5×1 = 12 + 5 = <strong>17 kg·m²</strong><br/>
+          L = Iω = 17 × 4 = <strong>68 kg·m²/s</strong>
+        </div>
+      </div>
+
+      <div class="question-card">
+        <div class="q-row"><span class="q-num medium">10</span><span class="q-text">An engine exerts a torque of 200 N·m at ω = 100 rad/s. What is the power output?</span></div>
+        <button class="answer-toggle" onclick="toggleAns(this)">Show Answer</button>
+        <div class="answer-box"><strong>Answer:</strong> P = τω = 200 × 100 = <strong>20,000 W = 20 kW</strong></div>
+      </div>
+
+    </div><!-- end medium -->
+
+    <!-- HARD / ADVANCED -->
+    <div class="quiz-panel" id="panel-hard">
+
+      <div class="question-card">
+        <div class="q-row"><span class="q-num hard">1</span><span class="q-text">A solid sphere (mass M, radius R) rolls without slipping down an incline of height h. Derive an expression for its speed at the bottom using energy conservation.</span></div>
+        <button class="answer-toggle" onclick="toggleAns(this)">Show Answer</button>
+        <div class="answer-box">
+          <strong>Energy conservation:</strong> Mgh = ½Mv² + ½Iω²<br/>
+          I_sphere = ⅖MR², and for rolling: ω = v/R<br/>
+          Mgh = ½Mv² + ½(⅖MR²)(v/R)² = ½Mv² + ⅕Mv²= (7/10)Mv²<br/>
+          <strong>v = √(10gh/7)</strong><br/>
+          <em>Compare to a hoop: v = √(gh) — sphere is faster because less rotational inertia</em>
+        </div>
+      </div>
+
+      <div class="question-card">
+        <div class="q-row"><span class="q-num hard">2</span><span class="q-text">A uniform rod (length L, mass M) is pivoted at one end and held horizontal. It is released from rest. Find the angular acceleration immediately after release and the linear acceleration of the tip.</span></div>
+        <button class="answer-toggle" onclick="toggleAns(this)">Show Answer</button>
+        <div class="answer-box">
+          <strong>Torque</strong> about pivot = Mg × (L/2) (gravity acts at center of mass)<br/>
+          I (rod about end) = ⅓ML²<br/>
+          τ = Iα → Mg(L/2) = (⅓ML²)α<br/>
+          <strong>α = 3g / (2L)</strong><br/>
+          Linear acceleration of tip: a_tip = αL = <strong>3g/2 = 1.5g</strong><br/>
+          <em>The tip accelerates faster than free fall — counterintuitive but correct!</em>
+        </div>
+      </div>
+
+      <div class="question-card">
+        <div class="q-row"><span class="q-num hard">3</span><span class="q-text">A turntable (I = 0.08 kg·m²) spins freely at 3 rad/s. A 0.5 kg clay ball is dropped and sticks at r = 0.2 m from center. Find the new angular velocity.</span></div>
+        <button class="answer-toggle" onclick="toggleAns(this)">Show Answer</button>
+        <div class="answer-box">
+          I_clay = mr² = 0.5 × 0.04 = 0.02 kg·m²<br/>
+          I_total = 0.08 + 0.02 = 0.10 kg·m²<br/>
+          Conservation: I₁ω₁ = I₂ω₂<br/>
+          0.08 × 3 = 0.10 × ω₂ → ω₂ = 0.24/0.10 = <strong>2.4 rad/s</strong>
+        </div>
+      </div>
+
+      <div class="question-card">
+        <div class="q-row"><span class="q-num hard">4</span><span class="q-text">Using the Parallel Axis Theorem (I = I_cm + Md²), find the moment of inertia of a solid disk (M = 2 kg, R = 0.3 m) rotating about an axis at its rim.</span></div>
+        <button class="answer-toggle" onclick="toggleAns(this)">Show Answer</button>
+        <div class="answer-box">
+          I_cm (solid disk) = ½MR² = ½ × 2 × 0.09 = 0.09 kg·m²<br/>
+          d = R = 0.3 m (axis at rim, distance = R from center)<br/>
+          I_rim = I_cm + Md² = 0.09 + 2 × 0.09 = 0.09 + 0.18 = <strong>0.27 kg·m²</strong><br/>
+          <em>Note: I_rim = ½MR² + MR² = (3/2)MR²</em>
+        </div>
+      </div>
+
+      <div class="question-card">
+        <div class="q-row"><span class="q-num hard">5</span><span class="q-text">A 5 kg hoop (R = 0.4 m) rolls without slipping. Its center of mass moves at 3 m/s. Find: (a) KE_translational, (b) KE_rotational, (c) total KE.</span></div>
+        <button class="answer-toggle" onclick="toggleAns(this)">Show Answer</button>
+        <div class="answer-box">
+          <strong>(a)</strong> KE_trans = ½Mv² = ½ × 5 × 9 = <strong>22.5 J</strong><br/>
+          I_hoop = MR² = 5 × 0.16 = 0.8 kg·m²; ω = v/R = 3/0.4 = 7.5 rad/s<br/>
+          <strong>(b)</strong> KE_rot = ½Iω² = ½ × 0.8 × 56.25 = <strong>22.5 J</strong><br/>
+          <strong>(c)</strong> KE_total = 22.5 + 22.5 = <strong>45 J</strong><br/>
+          <em>For a hoop rolling, KE_rot = KE_trans (they're always equal!)</em>
+        </div>
+      </div>
+
+      <div class="question-card">
+        <div class="q-row"><span class="q-num hard">6</span><span class="q-text">A torque of τ = 8t N·m (where t is in seconds) acts on a flywheel (I = 4 kg·m²) initially at rest. Find ω at t = 3 s and the angle rotated.</span></div>
+        <button class="answer-toggle" onclick="toggleAns(this)">Show Answer</button>
+        <div class="answer-box">
+          α(t) = τ/I = 8t/4 = 2t rad/s²<br/>
+          ω = ∫α dt = ∫2t dt = t² + C; C = 0 (starts at rest)<br/>
+          ω(3) = 3² = <strong>9 rad/s</strong><br/>
+          θ = ∫ω dt = ∫t² dt = t³/3; θ(3) = 27/3 = <strong>9 rad</strong>
+        </div>
+      </div>
+
+      <div class="question-card">
+        <div class="q-row"><span class="q-num hard">7</span><span class="q-text">Two disks (I₁ = 0.5 kg·m², ω₁ = 10 rad/s; I₂ = 1.5 kg·m², ω₂ = 0) are brought into contact and spin together due to friction. Find the final common ω and the fractional energy lost.</span></div>
+        <button class="answer-toggle" onclick="toggleAns(this)">Show Answer</button>
+        <div class="answer-box">
+          Conservation of L: I₁ω₁ = (I₁ + I₂)ω_f<br/>
+          0.5 × 10 = 2.0 × ω_f → ω_f = 5/2 = <strong>2.5 rad/s</strong><br/>
+          KE_i = ½ × 0.5 × 100 = 25 J<br/>
+          KE_f = ½ × 2.0 × 6.25 = 6.25 J<br/>
+          Fraction lost = (25 − 6.25)/25 = <strong>75% of energy lost</strong> (to friction/heat)
+        </div>
+      </div>
+
+      <div class="question-card">
+        <div class="q-row"><span class="q-num hard">8</span><span class="q-text">A uniform ladder (mass 20 kg, length 4 m) leans against a frictionless wall at 60° to the floor. A 70 kg person stands at 3 m from the bottom. Find the normal force from the wall (using torque equilibrium about the base).</span></div>
+        <button class="answer-toggle" onclick="toggleAns(this)">Show Answer</button>
+        <div class="answer-box">
+          Taking torques about the base (Στ = 0):<br/>
+          N_wall × 4sin(60°) = Mg×2cos(60°) + mg×3cos(60°)<br/>
+          N_wall × 3.464 = 20×9.8×1 + 70×9.8×1.5<br/>
+          N_wall × 3.464 = 196 + 1029 = 1225 N·m<br/>
+          N_wall = 1225/3.464 ≈ <strong>353.6 N</strong>
+        </div>
+      </div>
+
+      <div class="question-card">
+        <div class="q-row"><span class="q-num hard">9</span><span class="q-text">A ball rolls without slipping up a ramp. At the bottom it has v_cm = 4 m/s. Using energy methods (solid sphere: I = ⅖MR²), find the maximum height it reaches.</span></div>
+        <button class="answer-toggle" onclick="toggleAns(this)">Show Answer</button>
+        <div class="answer-box">
+          Total KE at bottom = ½Mv² + ½Iω² = ½Mv² + ½(⅖MR²)(v/R)²<br/>
+          = ½Mv² + ⅕Mv² = (7/10)Mv²<br/>
+          At top: all KE → PE → Mgh = (7/10)Mv²<br/>
+          h = 7v²/(10g) = 7×16/(10×9.8) = 112/98 ≈ <strong>1.14 m</strong>
+        </div>
+      </div>
+
+      <div class="question-card">
+        <div class="q-row"><span class="q-num hard">10</span><span class="q-text">Explain gyroscopic precession: a spinning gyroscope doesn't fall over when tilted — instead its axis slowly rotates horizontally. Using L⃗ and τ⃗, explain why (conceptual + vector description).</span></div>
+        <button class="answer-toggle" onclick="toggleAns(this)">Show Answer</button>
+        <div class="answer-box">
+          <strong>Concept:</strong> The gyroscope has a large angular momentum vector L⃗ pointing along its spin axis. Gravity exerts a torque τ⃗ = r⃗ × F⃗_gravity, which points horizontally (perpendicular to L⃗).<br/><br/>
+          <strong>Key equation:</strong> dL⃗/dt = τ⃗_net — torque changes the direction of L⃗, not its magnitude.<br/><br/>
+          Since τ⃗ ⊥ L⃗, the torque continuously rotates L⃗ in the horizontal plane rather than tipping it downward. This horizontal rotation of the spin axis is called <strong>precession</strong>.<br/><br/>
+          <strong>Precession rate:</strong> Ω = τ/L = mgr/(Iω)<br/>
+          Faster spin (larger L) → slower precession. This is why a fast-spinning gyroscope seems to defy gravity!
+        </div>
+      </div>
+
+    </div><!-- end hard -->
+
+  </div>
+</section>
+
+<!-- DESCRIPTIVE QUESTIONS -->
+<section id="descriptive" style="background: var(--surface);">
+  <div class="container">
+    <div class="section-label">Written Understanding</div>
+    <h2>Descriptive Questions &amp; Answers</h2>
+    <p class="lead">These questions test <em>understanding</em>, not just calculation. Write out full explanations — this is what advanced-level exams truly test.</p>
+    <div class="section-divider"></div>
+
+    <div class="desc-tabs">
+      <button class="desc-tab-btn active-easy"   onclick="switchDescTab('easy')">🟢 Easy (10)</button>
+      <button class="desc-tab-btn"               onclick="switchDescTab('medium')">🟡 Medium (10)</button>
+      <button class="desc-tab-btn"               onclick="switchDescTab('hard')">🔴 Advanced (10)</button>
+    </div>
+
+    <!-- ===== EASY DESCRIPTIVE ===== -->
+    <div class="desc-panel active" id="dpanel-easy">
+
+      <div class="desc-card">
+        <div class="desc-q-row">
+          <span class="desc-q-num easy">1</span>
+          <span class="desc-q-text">What is the difference between angular velocity and linear (tangential) velocity? Give a real-life example.</span>
+        </div>
+        <button class="answer-toggle" onclick="toggleAns(this)">Show Answer</button>
+        <div class="desc-answer">
+          <h4>Full Answer</h4>
+          <p><strong>Angular velocity (ω)</strong> measures how fast an object rotates — how many radians it sweeps per second. It is the same for every point on a rotating rigid body.</p>
+          <p><strong>Tangential (linear) velocity (v)</strong> measures how fast a point is actually moving through space. It depends on both ω and the distance r from the axis: <em>v = rω</em>.</p>
+          <p><strong>Real-life example — a merry-go-round:</strong> Every child on the merry-go-round has the same ω (they all complete one turn in the same time). But the child sitting at the outer edge has a much larger r, so their v is much greater — they are moving faster through space and feel more "thrown outward." The child near the center has smaller r and slower v, even though they share the same ω.</p>
+          <div class="key-point">Key insight: ω is a property of the whole rotating object; v is a property of a specific point on it.</div>
+        </div>
+      </div>
+
+      <div class="desc-card">
+        <div class="desc-q-row">
+          <span class="desc-q-num easy">2</span>
+          <span class="desc-q-text">Why do we use radians instead of degrees in physics calculations?</span>
+        </div>
+        <button class="answer-toggle" onclick="toggleAns(this)">Show Answer</button>
+        <div class="desc-answer">
+          <h4>Full Answer</h4>
+          <p>Radians are the <strong>natural unit</strong> of angle because they come directly from the geometry of a circle — one radian is defined as the angle subtended when the arc length equals the radius (s = r when θ = 1 rad).</p>
+          <p>This makes the formulas s = rθ, v = rω, and a = rα work without any conversion factors. If degrees were used, every formula would need a factor of π/180, cluttering every equation.</p>
+          <p>Radians are also dimensionless (they are a ratio of two lengths: arc/radius), which is why they "disappear" from units — for example, ω = rad/s is really just s⁻¹ in SI.</p>
+          <div class="key-point">Radians make the math clean and direct — they are the unit the universe "prefers."</div>
+        </div>
+      </div>
+
+      <div class="desc-card">
+        <div class="desc-q-row">
+          <span class="desc-q-num easy">3</span>
+          <span class="desc-q-text">Explain what torque is in your own words. What two factors determine how large a torque is?</span>
+        </div>
+        <button class="answer-toggle" onclick="toggleAns(this)">Show Answer</button>
+        <div class="desc-answer">
+          <h4>Full Answer</h4>
+          <p><strong>Torque</strong> is a <em>twisting or turning force</em> — it is what causes objects to rotate or change their rotation. Just as a force causes linear acceleration, torque causes angular acceleration.</p>
+          <p>The two factors that determine torque magnitude are:</p>
+          <ul>
+            <li><strong>The magnitude of the force (F)</strong> — pushing harder creates more torque</li>
+            <li><strong>The moment arm (r)</strong> — how far from the pivot point the force is applied; farther = more torque</li>
+          </ul>
+          <p>A third factor is <strong>the angle</strong> between the force and the lever arm — maximum torque occurs when force is perpendicular (90°) to the lever arm. Formula: τ = rF sinθ.</p>
+          <p><strong>Example:</strong> Pushing a door near its hinges (small r) requires a very large force. Pushing at the door handle (large r) requires a small force. Same torque, different strategy.</p>
+        </div>
+      </div>
+
+      <div class="desc-card">
+        <div class="desc-q-row">
+          <span class="desc-q-num easy">4</span>
+          <span class="desc-q-text">What is moment of inertia, and why does it depend on how mass is distributed rather than just the total mass?</span>
+        </div>
+        <button class="answer-toggle" onclick="toggleAns(this)">Show Answer</button>
+        <div class="desc-answer">
+          <h4>Full Answer</h4>
+          <p><strong>Moment of inertia (I)</strong> is the rotational equivalent of mass — it measures how difficult it is to start or stop an object spinning. A large I means the object resists changes in rotation strongly.</p>
+          <p>It depends on <em>how mass is distributed</em> because of the formula I = Σmr². Each piece of mass is multiplied by the <strong>square</strong> of its distance from the axis. Mass far from the axis contributes far more to I than mass near the center.</p>
+          <p><strong>Example:</strong> Two 2 kg disks — one solid (mass spread throughout), one a hoop (all mass at the rim). The hoop has a larger I even though the total mass is the same, because its mass is all at maximum distance from the axis. The hoop is harder to spin up or slow down.</p>
+          <div class="key-point">Location of mass matters more than total mass when resisting rotation.</div>
+        </div>
+      </div>
+
+      <div class="desc-card">
+        <div class="desc-q-row">
+          <span class="desc-q-num easy">5</span>
+          <span class="desc-q-text">Describe what happens to angular velocity when a figure skater pulls their arms inward. Which law of physics explains this?</span>
+        </div>
+        <button class="answer-toggle" onclick="toggleAns(this)">Show Answer</button>
+        <div class="desc-answer">
+          <h4>Full Answer</h4>
+          <p>When a figure skater pulls their arms inward, they spin <strong>faster</strong>. When they extend arms outward, they slow down.</p>
+          <p>This is explained by the <strong>Law of Conservation of Angular Momentum</strong>: when no external torque acts on a system, its angular momentum L = Iω remains constant.</p>
+          <p>Pulling arms in reduces the moment of inertia I (mass moves closer to the spin axis). Since L = Iω must stay the same, ω must <em>increase</em> to compensate. The skater does no external work — the change is internal and automatic.</p>
+          <ul>
+            <li>Arms out → large I → small ω (slow spin)</li>
+            <li>Arms in → small I → large ω (fast spin)</li>
+          </ul>
+          <div class="key-point">Same angular momentum, different I, different ω — nature balances the equation.</div>
+        </div>
+      </div>
+
+      <div class="desc-card">
+        <div class="desc-q-row">
+          <span class="desc-q-num easy">6</span>
+          <span class="desc-q-text">What is the rotational equivalent of Newton's Second Law? Write the equation and explain each term.</span>
+        </div>
+        <button class="answer-toggle" onclick="toggleAns(this)">Show Answer</button>
+        <div class="desc-answer">
+          <h4>Full Answer</h4>
+          <p>The rotational equivalent of Newton's Second Law is: <em>τ_net = Iα</em></p>
+          <ul>
+            <li><strong>τ_net</strong> — net torque acting on the object (N·m). This is the rotational version of net force F_net.</li>
+            <li><strong>I</strong> — moment of inertia (kg·m²). This is the rotational version of mass m — how much the object resists angular acceleration.</li>
+            <li><strong>α</strong> — angular acceleration (rad/s²). This is how quickly the spin rate changes.</li>
+          </ul>
+          <p>Just as a larger net force accelerates a mass more (F = ma), a larger net torque angularly accelerates a body more. And just as a larger mass resists linear acceleration, a larger moment of inertia resists angular acceleration.</p>
+          <div class="key-point">Linear: F = ma ↔ Rotational: τ = Iα — perfect parallel structure.</div>
+        </div>
+      </div>
+
+      <div class="desc-card">
+        <div class="desc-q-row">
+          <span class="desc-q-num easy">7</span>
+          <span class="desc-q-text">Explain what "rolling without slipping" means. What condition must be satisfied between v_cm and ω?</span>
+        </div>
+        <button class="answer-toggle" onclick="toggleAns(this)">Show Answer</button>
+        <div class="desc-answer">
+          <h4>Full Answer</h4>
+          <p><strong>Rolling without slipping</strong> means the contact point between the rolling object and the surface has zero velocity relative to the surface — the wheel is not skidding.</p>
+          <p>Think of a car tire on dry pavement. Each part of the tire touches the road for an instant and then lifts off — it doesn't slide along the road surface. If it slid, you'd see skid marks (kinetic friction), which only happens when rolling-without-slipping breaks down.</p>
+          <p>The required condition is: <em>v_cm = Rω</em></p>
+          <ul>
+            <li>v_cm = speed of the center of mass of the wheel</li>
+            <li>R = radius of the wheel</li>
+            <li>ω = angular velocity of the wheel</li>
+          </ul>
+          <p>Similarly, the tangential acceleration of the rim equals the center-of-mass acceleration: <em>a_cm = Rα</em>.</p>
+          <div class="key-point">Rolling without slipping links rotational and linear motion through a single elegant equation.</div>
+        </div>
+      </div>
+
+      <div class="desc-card">
+        <div class="desc-q-row">
+          <span class="desc-q-num easy">8</span>
+          <span class="desc-q-text">What is rotational kinetic energy? How is it different from, and similar to, translational kinetic energy?</span>
+        </div>
+        <button class="answer-toggle" onclick="toggleAns(this)">Show Answer</button>
+        <div class="desc-answer">
+          <h4>Full Answer</h4>
+          <p><strong>Rotational kinetic energy</strong> is the kinetic energy an object possesses due to its rotation about an axis: <em>KE_rot = ½Iω²</em></p>
+          <p><strong>Similarities to translational KE (½mv²):</strong></p>
+          <ul>
+            <li>Both are ½ × (inertia) × (speed)²</li>
+            <li>Both are measured in joules (J)</li>
+            <li>Both represent the capacity to do work</li>
+          </ul>
+          <p><strong>Differences:</strong></p>
+          <ul>
+            <li>Translational KE uses mass m; rotational KE uses moment of inertia I</li>
+            <li>Translational KE uses linear speed v; rotational KE uses angular speed ω</li>
+            <li>A rolling object has BOTH simultaneously: KE_total = ½mv² + ½Iω²</li>
+          </ul>
+          <div class="key-point">A rolling ball carries more energy than a sliding ball of equal mass and speed — the rolling energy is split between translation and rotation.</div>
+        </div>
+      </div>
+
+      <div class="desc-card">
+        <div class="desc-q-row">
+          <span class="desc-q-num easy">9</span>
+          <span class="desc-q-text">What conditions must be met for an object to be in static rotational equilibrium?</span>
+        </div>
+        <button class="answer-toggle" onclick="toggleAns(this)">Show Answer</button>
+        <div class="desc-answer">
+          <h4>Full Answer</h4>
+          <p>For complete static equilibrium (object at rest, not rotating, not translating), TWO conditions must both be satisfied simultaneously:</p>
+          <ul>
+            <li><strong>Condition 1 — Translational equilibrium:</strong> The sum of all forces equals zero: ΣF = 0 (in every direction). This means no net linear acceleration.</li>
+            <li><strong>Condition 2 — Rotational equilibrium:</strong> The sum of all torques equals zero: Στ = 0 (about any chosen pivot point). This means no net angular acceleration.</li>
+          </ul>
+          <p>A key insight: you can choose <em>any point</em> as your pivot for calculating torques — choosing a smart pivot (like where an unknown force acts) often eliminates an unknown from your equation, making the algebra much easier.</p>
+          <p><strong>Examples:</strong> A balanced seesaw, a ladder leaning against a wall without sliding, a bridge supported at both ends.</p>
+        </div>
+      </div>
+
+      <div class="desc-card">
+        <div class="desc-q-row">
+          <span class="desc-q-num easy">10</span>
+          <span class="desc-q-text">How are the rotational kinematics equations related to the linear kinematics equations you already know?</span>
+        </div>
+        <button class="answer-toggle" onclick="toggleAns(this)">Show Answer</button>
+        <div class="desc-answer">
+          <h4>Full Answer</h4>
+          <p>The rotational kinematics equations are <strong>identical in structure</strong> to linear kinematics — you simply substitute the angular equivalents for each linear quantity:</p>
+          <ul>
+            <li>Displacement x → Angular displacement θ</li>
+            <li>Velocity v → Angular velocity ω</li>
+            <li>Acceleration a → Angular acceleration α</li>
+          </ul>
+          <p>The four equations become:</p>
+          <ul>
+            <li>v = v₀ + at &nbsp;→&nbsp; ω = ω₀ + αt</li>
+            <li>x = v₀t + ½at² &nbsp;→&nbsp; θ = ω₀t + ½αt²</li>
+            <li>v² = v₀² + 2ax &nbsp;→&nbsp; ω² = ω₀² + 2αθ</li>
+            <li>x = ½(v₀+v)t &nbsp;→&nbsp; θ = ½(ω₀+ω)t</li>
+          </ul>
+          <p>These are only valid when angular acceleration α is <strong>constant</strong>, just as the linear versions require constant linear acceleration a.</p>
+          <div class="key-point">If you know how to solve linear kinematics, you already know how to solve rotational kinematics — just swap the symbols.</div>
+        </div>
+      </div>
+
+    </div><!-- end desc easy -->
+
+    <!-- ===== MEDIUM DESCRIPTIVE ===== -->
+    <div class="desc-panel" id="dpanel-medium">
+
+      <div class="desc-card">
+        <div class="desc-q-row">
+          <span class="desc-q-num medium">1</span>
+          <span class="desc-q-text">Compare and contrast a solid disk and a hollow hoop of equal mass and radius rolling down an inclined plane. Which reaches the bottom first, and why? Use energy arguments.</span>
+        </div>
+        <button class="answer-toggle" onclick="toggleAns(this)">Show Answer</button>
+        <div class="desc-answer">
+          <h4>Full Answer</h4>
+          <p>Both objects start from rest at the same height h and have the same mass M and radius R. Gravitational PE at the top: Mgh converts to kinetic energy at the bottom.</p>
+          <p>For rolling without slipping: KE_total = ½Mv² + ½Iω² = ½Mv² + ½I(v/R)²</p>
+          <ul>
+            <li><strong>Solid disk:</strong> I = ½MR² → KE = ½Mv² + ¼Mv² = ¾Mv² → v = √(4gh/3)</li>
+            <li><strong>Hollow hoop:</strong> I = MR² → KE = ½Mv² + ½Mv² = Mv² → v = √(gh)</li>
+          </ul>
+          <p>Since √(4gh/3) > √(gh), the <strong>solid disk reaches the bottom first</strong>. The disk has a smaller fraction of energy tied up in rotation, leaving more available for translational motion. The hoop's mass is all at maximum radius — it stores more rotational energy — meaning it rolls more slowly.</p>
+          <p>Crucially, this result is <strong>independent of mass and radius</strong> — it depends only on the shape. A tiny disk always beats a large hoop of any mass.</p>
+          <div class="key-point">Objects with smaller I/MR² ratios always win the roll — solid sphere (⅖) beats disk (½) beats hoop (1).</div>
+        </div>
+      </div>
+
+      <div class="desc-card">
+        <div class="desc-q-row">
+          <span class="desc-q-num medium">2</span>
+          <span class="desc-q-text">Explain the concept of angular momentum. Why is it conserved in the absence of external torque? Give two real-world examples beyond the figure skater.</span>
+        </div>
+        <button class="answer-toggle" onclick="toggleAns(this)">Show Answer</button>
+        <div class="desc-answer">
+          <h4>Full Answer</h4>
+          <p><strong>Angular momentum (L = Iω)</strong> is the rotational analog of linear momentum. It quantifies the "quantity of rotation" of a system — how much spinning motion it has and how hard it is to stop.</p>
+          <p><strong>Why it's conserved:</strong> From Newton's Second Law for rotation: τ_net = dL/dt. If no external torque acts (τ_net = 0), then dL/dt = 0, meaning L cannot change. The system's angular momentum is locked in — any internal redistribution of mass changes I and ω, but their product L = Iω remains fixed.</p>
+          <p><strong>Real-world examples:</strong></p>
+          <ul>
+            <li><strong>Spinning planets and stars:</strong> As a gas cloud collapses to form a star, its radius shrinks dramatically (decreasing I), causing it to spin incredibly fast (increasing ω). This is why newly formed stars rotate rapidly and why neutron stars (pulsars) can spin hundreds of times per second.</li>
+            <li><strong>Diver's somersault:</strong> A diver leaves the board spinning slowly with arms and legs extended (large I). They tuck into a ball (small I), spinning fast to complete multiple rotations, then extend again (large I, slow ω) to enter the water gracefully.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="desc-card">
+        <div class="desc-q-row">
+          <span class="desc-q-num medium">3</span>
+          <span class="desc-q-text">Describe the work-energy theorem as applied to rotational motion. How is work done by a torque, and where does that energy go?</span>
+        </div>
+        <button class="answer-toggle" onclick="toggleAns(this)">Show Answer</button>
+        <div class="desc-answer">
+          <h4>Full Answer</h4>
+          <p>In rotational motion, work is done when a torque acts through an angular displacement. The formula is: <em>W = τ · Δθ</em> (for constant torque), analogous to the linear W = F · Δx.</p>
+          <p>The <strong>rotational work-energy theorem</strong> states: the net work done by all torques on a rotating body equals the change in its rotational kinetic energy:</p>
+          <p><em>W_net = ΔKE_rot = ½Iω_f² − ½Iω_i²</em></p>
+          <p><strong>Where does the energy go?</strong></p>
+          <ul>
+            <li>If a torque accelerates an object, work input converts to <strong>rotational kinetic energy</strong></li>
+            <li>If a braking torque decelerates an object (like friction), rotational KE converts to <strong>thermal energy (heat)</strong></li>
+            <li>For a rolling object on a slope, gravitational PE converts to both <strong>translational and rotational KE</strong></li>
+          </ul>
+          <p>Power delivered by a constant torque: <em>P = τω</em> — this is why engineers spec engine torque and RPM together to calculate horsepower.</p>
+        </div>
+      </div>
+
+      <div class="desc-card">
+        <div class="desc-q-row">
+          <span class="desc-q-num medium">4</span>
+          <span class="desc-q-text">What is the Parallel Axis Theorem? Explain why it is useful, and describe a situation where you would need to apply it.</span>
+        </div>
+        <button class="answer-toggle" onclick="toggleAns(this)">Show Answer</button>
+        <div class="desc-answer">
+          <h4>Full Answer</h4>
+          <p>The <strong>Parallel Axis Theorem</strong> states: the moment of inertia about any axis parallel to the axis through the center of mass is:</p>
+          <p><em>I = I_cm + Md²</em></p>
+          <p>where I_cm is the moment about the center of mass, M is the total mass, and d is the perpendicular distance between the two parallel axes.</p>
+          <p><strong>Why it's useful:</strong> Most tabulated I values (in textbooks) are for rotation about the center of mass — the simplest and smallest possible I for that shape. The theorem lets you quickly find I for any other parallel axis without integrating from scratch.</p>
+          <p><strong>When you'd use it:</strong></p>
+          <ul>
+            <li>A pendulum made from a uniform rod pivoting about its end (not its center)</li>
+            <li>A disk rolling along a surface — the instantaneous axis of rotation is at the contact point, not the center</li>
+            <li>Any compound object where a known shape rotates about an offset axis</li>
+          </ul>
+          <div class="key-point">I is always minimum about the center-of-mass axis — every other parallel axis gives a larger I.</div>
+        </div>
+      </div>
+
+      <div class="desc-card">
+        <div class="desc-q-row">
+          <span class="desc-q-num medium">5</span>
+          <span class="desc-q-text">Explain why it is easier to open a door by pushing near the edge than near the hinge. Connect your answer to both torque and moment arm.</span>
+        </div>
+        <button class="answer-toggle" onclick="toggleAns(this)">Show Answer</button>
+        <div class="desc-answer">
+          <h4>Full Answer</h4>
+          <p>To rotate the door (a rigid body pivoting at the hinges), we need to apply sufficient net torque: τ = rF sinθ.</p>
+          <p>The hinge is the pivot point. When you push <strong>near the hinge</strong>, the moment arm r (perpendicular distance from pivot to line of action of force) is very small. Even if you push hard, τ = small r × F = small torque. The door barely moves or requires enormous force.</p>
+          <p>When you push at the <strong>door handle (far edge)</strong>, r is maximum — approximately the full width of the door. The same force F now produces τ = large r × F = large torque. The door swings easily.</p>
+          <p>This is why door handles are placed as far from the hinges as physically possible — it is a deliberate engineering choice to maximize the moment arm and minimize the force needed by the user.</p>
+          <p><strong>Quantitative example:</strong> If door width = 0.9 m and force = 10 N perpendicular to door:
+            <br/>At handle: τ = 0.9 × 10 = 9 N·m
+            <br/>10 cm from hinge: τ = 0.1 × 10 = 1 N·m (9× harder!)</p>
+        </div>
+      </div>
+
+      <div class="desc-card">
+        <div class="desc-q-row">
+          <span class="desc-q-num medium">6</span>
+          <span class="desc-q-text">Describe centripetal acceleration in rotational motion. How does it arise, what direction does it point, and how does it relate to ω and r?</span>
+        </div>
+        <button class="answer-toggle" onclick="toggleAns(this)">Show Answer</button>
+        <div class="desc-answer">
+          <h4>Full Answer</h4>
+          <p>When a point mass moves in a circle at constant speed, its direction of motion continuously changes. A change in direction means a change in velocity (a vector), and a change in velocity means acceleration — even at constant speed. This is <strong>centripetal acceleration</strong>.</p>
+          <p><strong>Direction:</strong> Always points toward the center of the circle (centripetal = "center-seeking"). It is perpendicular to the velocity vector at every instant.</p>
+          <p><strong>Formulas:</strong></p>
+          <ul>
+            <li>a_c = v²/r = (rω)²/r = <em>ω²r</em></li>
+            <li>a_c = v²/r (using tangential speed)</li>
+          </ul>
+          <p><strong>Physical cause:</strong> Centripetal acceleration requires a centripetal force: F_c = ma_c = mω²r. This force is provided by real forces — tension (in a string), gravity (for satellites), normal force (for cars on curved roads), or the track on a roller coaster.</p>
+          <div class="key-point">Centripetal acceleration doesn't speed the object up — it only changes direction. The net work done by a centripetal force is always zero.</div>
+        </div>
+      </div>
+
+      <div class="desc-card">
+        <div class="desc-q-row">
+          <span class="desc-q-num medium">7</span>
+          <span class="desc-q-text">Explain how torque and angular momentum are related through calculus. What does τ_net = dL/dt tell us physically?</span>
+        </div>
+        <button class="answer-toggle" onclick="toggleAns(this)">Show Answer</button>
+        <div class="desc-answer">
+          <h4>Full Answer</h4>
+          <p>The relationship <em>τ_net = dL/dt</em> is the <strong>fundamental rotational form of Newton's Second Law</strong>, and it is more general than τ = Iα.</p>
+          <p><strong>Physical meaning:</strong> Net torque is the rate of change of angular momentum. Just as net force = rate of change of linear momentum (F = dp/dt), net torque = rate of change of angular momentum.</p>
+          <p><strong>Why it's more general than τ = Iα:</strong></p>
+          <ul>
+            <li>τ = Iα assumes I is constant (fixed mass distribution)</li>
+            <li>τ = dL/dt works even when I is changing — for example, when a skater pulls in her arms, I changes, so ω changes, but the equation τ = d(Iω)/dt still holds</li>
+          </ul>
+          <p><strong>The conservation law follows directly:</strong> If τ_net = 0, then dL/dt = 0, meaning L is constant. This is not a separate law — it falls directly out of Newton's laws applied to rotation.</p>
+          <div class="key-point">τ = dL/dt is the master equation — conservation of L is simply what happens when τ_net = 0.</div>
+        </div>
+      </div>
+
+      <div class="desc-card">
+        <div class="desc-q-row">
+          <span class="desc-q-num medium">8</span>
+          <span class="desc-q-text">Why does a tightrope walker carry a long heavy pole? Explain using moment of inertia and stability.</span>
+        </div>
+        <button class="answer-toggle" onclick="toggleAns(this)">Show Answer</button>
+        <div class="desc-answer">
+          <h4>Full Answer</h4>
+          <p>The tightrope walker faces the constant risk of rotating (tipping) off the rope. Once they begin to tip, they must apply a corrective torque before their angular velocity becomes too large to recover from.</p>
+          <p><strong>The pole increases the system's moment of inertia I</strong> dramatically — the long, heavy pole spreads mass far from the walker's rotation axis. Since τ_net = Iα, a larger I means that even if some unbalancing torque τ acts, the resulting α = τ/I is much smaller. The walker tips more slowly, giving them more time to correct their balance.</p>
+          <p><strong>Secondary effect — lowering center of mass:</strong> The walker often allows the pole to droop downward at the ends (curved shape). This lowers the system's center of mass below the rope, creating a configuration that is passively more stable — like a pendulum hanging below its pivot.</p>
+          <p><strong>Quick correction:</strong> By tilting the pole, the walker can shift the center of mass left or right, generating corrective torques rapidly to maintain balance.</p>
+          <div class="key-point">More I = slower tipping = more time to react = safer. The pole is a rotational "shock absorber."</div>
+        </div>
+      </div>
+
+      <div class="desc-card">
+        <div class="desc-q-row">
+          <span class="desc-q-num medium">9</span>
+          <span class="desc-q-text">Describe what happens to the rotational kinetic energy when two disks collide and stick together (inelastic rotational collision). Is kinetic energy conserved? Is angular momentum conserved?</span>
+        </div>
+        <button class="answer-toggle" onclick="toggleAns(this)">Show Answer</button>
+        <div class="desc-answer">
+          <h4>Full Answer</h4>
+          <p>When two rotating disks are brought into contact and stick (rotate together as one), this is a <strong>perfectly inelastic rotational collision</strong>.</p>
+          <p><strong>Angular momentum:</strong> IS conserved (assuming no external torque acts on the system). The total L before equals total L after: I₁ω₁ + I₂ω₂ = (I₁ + I₂)ω_f.</p>
+          <p><strong>Rotational kinetic energy:</strong> Is NOT conserved. Energy is lost to friction, heat, sound, and deformation at the contact surfaces as the disks are forced to rotate at the same speed.</p>
+          <p><strong>How much energy is lost:</strong></p>
+          <ul>
+            <li>KE_i = ½I₁ω₁² + ½I₂ω₂²</li>
+            <li>KE_f = ½(I₁+I₂)ω_f²</li>
+            <li>ΔKE = KE_i − KE_f &gt; 0 (energy is always lost)</li>
+          </ul>
+          <p>This is directly analogous to linear perfectly inelastic collisions, where momentum is conserved but KE is not.</p>
+          <div class="key-point">Angular momentum conservation is a stronger law than energy conservation — it holds even when kinetic energy is lost to heat.</div>
+        </div>
+      </div>
+
+      <div class="desc-card">
+        <div class="desc-q-row">
+          <span class="desc-q-num medium">10</span>
+          <span class="desc-q-text">Explain why a bicycle is stable while moving but falls over when stationary. What role does angular momentum play?</span>
+        </div>
+        <button class="answer-toggle" onclick="toggleAns(this)">Show Answer</button>
+        <div class="desc-answer">
+          <h4>Full Answer</h4>
+          <p>A stationary bicycle falls because any slight lean creates a gravitational torque that continues to accelerate the fall — there is no restoring force. The rider must constantly rebalance actively.</p>
+          <p><strong>Angular momentum's role while moving:</strong> The spinning wheels have significant angular momentum L pointing horizontally along the wheel axles. By the gyroscopic effect, any torque that tries to tip the bicycle changes the direction of L — this manifests as a tendency for the wheel to <em>turn</em> rather than fall. The effect is called <strong>gyroscopic stability</strong>.</p>
+          <p><strong>The full picture is more complex:</strong> Modern physics shows that gyroscopic effects alone are not the complete explanation. Bicycle stability also involves:</p>
+          <ul>
+            <li><strong>Caster effect:</strong> The front wheel's steering geometry causes it to self-correct when the bike leans</li>
+            <li><strong>Trail geometry:</strong> The angle of the fork creates a self-correcting steering tendency</li>
+          </ul>
+          <p>At higher speeds, gyroscopic effects and caster combine to create strong self-stability. At very low speeds, neither effect is large enough and the rider must actively balance.</p>
+        </div>
+      </div>
+
+    </div><!-- end desc medium -->
+
+    <!-- ===== ADVANCED DESCRIPTIVE ===== -->
+    <div class="desc-panel" id="dpanel-hard">
+
+      <div class="desc-card">
+        <div class="desc-q-row">
+          <span class="desc-q-num hard">1</span>
+          <span class="desc-q-text">Derive the expression for the acceleration of a solid cylinder rolling without slipping down an incline of angle θ. Use both Newton's Second Law for translation and rotation simultaneously.</span>
+        </div>
+        <button class="answer-toggle" onclick="toggleAns(this)">Show Answer</button>
+        <div class="desc-answer">
+          <h4>Full Derivation</h4>
+          <p><strong>Setup:</strong> Cylinder (mass M, radius R, I = ½MR²) on incline angle θ. Forces: gravity component Mg sinθ down the slope, friction f up the slope (static friction provides torque), normal force N perpendicular.</p>
+          <p><strong>Translational equation (F = ma along slope):</strong><br/>Mg sinθ − f = Ma_cm &nbsp;...(1)</p>
+          <p><strong>Rotational equation (τ = Iα about center):</strong><br/>Torque from friction: fR = Iα = (½MR²)α &nbsp;...(2)</p>
+          <p><strong>Rolling constraint:</strong><br/>a_cm = Rα → α = a_cm/R &nbsp;...(3)</p>
+          <p><strong>Substitute (3) into (2):</strong><br/>fR = ½MR² × (a_cm/R) = ½MR·a_cm<br/>→ f = ½Ma_cm &nbsp;...(4)</p>
+          <p><strong>Substitute (4) into (1):</strong><br/>Mg sinθ − ½Ma_cm = Ma_cm<br/>Mg sinθ = (3/2)Ma_cm</p>
+          <p><em>a_cm = (2/3)g sinθ</em></p>
+          <div class="key-point">Compare to frictionless sliding: a = g sinθ. Rolling is always slower by a factor that depends on shape — (2/3) for cylinder, (5/7) for sphere, (1/2) for hoop.</div>
+        </div>
+      </div>
+
+      <div class="desc-card">
+        <div class="desc-q-row">
+          <span class="desc-q-num hard">2</span>
+          <span class="desc-q-text">Explain gyroscopic precession from first principles using the vector nature of angular momentum (L⃗). Why does a gyroscope precess horizontally instead of falling?</span>
+        </div>
+        <button class="answer-toggle" onclick="toggleAns(this)">Show Answer</button>
+        <div class="desc-answer">
+          <h4>Full Answer</h4>
+          <p><strong>Angular momentum as a vector:</strong> L⃗ = Iω⃗ points along the spin axis (right-hand rule: curl fingers in direction of spin, thumb points along L⃗). For a gyroscope with horizontal spin axis, L⃗ points horizontally.</p>
+          <p><strong>Gravity's torque:</strong> Gravity Mg acts downward at the center of mass. The position vector r⃗ from the pivot to the center of mass points horizontally. The torque is τ⃗ = r⃗ × F⃗ = r⃗ × (−Mgĵ), which points horizontally — perpendicular to L⃗.</p>
+          <p><strong>The key equation:</strong> τ⃗ = dL⃗/dt</p>
+          <p>Since τ⃗ is perpendicular to L⃗, it cannot change |L⃗| — it can only change L⃗'s direction. In a tiny time dt: dL⃗ = τ⃗ dt, a small vector perpendicular to L⃗, causing L⃗ to rotate in the horizontal plane.</p>
+          <p><strong>This horizontal rotation of L⃗ IS the precession</strong> — the spin axis slowly rotates around the vertical, rather than tilting downward.</p>
+          <p><strong>Precession rate:</strong> Ω = dφ/dt = τ/L = mgr/(Iω) — faster spin (larger L) → slower precession. Slower spin → faster precession → eventually falls over (nutates).</p>
+          <div class="key-point">The gyroscope precesses because τ⃗ ⊥ L⃗. Any force perpendicular to a rotating vector causes that vector to precess, not collapse.</div>
+        </div>
+      </div>
+
+      <div class="desc-card">
+        <div class="desc-q-row">
+          <span class="desc-q-num hard">3</span>
+          <span class="desc-q-text">Explain the physical meaning of the cross product in the torque equation τ⃗ = r⃗ × F⃗. Why is torque a vector, and what determines its direction?</span>
+        </div>
+        <button class="answer-toggle" onclick="toggleAns(this)">Show Answer</button>
+        <div class="desc-answer">
+          <h4>Full Answer</h4>
+          <p>The cross product τ⃗ = r⃗ × F⃗ produces a vector that is <strong>perpendicular to both r⃗ and F⃗</strong>, following the right-hand rule: point fingers along r⃗, curl them toward F⃗, and the thumb points in the direction of τ⃗.</p>
+          <p><strong>Why torque must be a vector:</strong> Rotation happens about an axis in 3D space. The torque vector points along this axis and its sign (direction along the axis) tells you which way the rotation occurs — analogous to how force direction tells you which way an object will accelerate.</p>
+          <p><strong>Physical meaning of the magnitude:</strong> |τ⃗| = rF sinθ, where θ is the angle between r⃗ and F⃗. Only the component of force perpendicular to r⃗ contributes to rotation — a force parallel to r⃗ (pointing directly toward or away from the pivot) produces zero torque.</p>
+          <p><strong>Direction convention:</strong></p>
+          <ul>
+            <li>Counterclockwise rotation → τ⃗ points out of the page (+z direction)</li>
+            <li>Clockwise rotation → τ⃗ points into the page (−z direction)</li>
+          </ul>
+          <p>This convention is consistent with the right-hand rule for angular velocity: ω⃗ points along the axis in the direction your right thumb points when fingers curl in the direction of rotation.</p>
+        </div>
+      </div>
+
+      <div class="desc-card">
+        <div class="desc-q-row">
+          <span class="desc-q-num hard">4</span>
+          <span class="desc-q-text">Discuss the analogy between linear and rotational mechanics comprehensively — covering position, velocity, acceleration, inertia, force/torque, momentum, and kinetic energy. What are the limits of this analogy?</span>
+        </div>
+        <button class="answer-toggle" onclick="toggleAns(this)">Show Answer</button>
+        <div class="desc-answer">
+          <h4>Full Answer</h4>
+          <p><strong>The complete analogy table:</strong></p>
+          <ul>
+            <li>Position x ↔ Angular position θ</li>
+            <li>Velocity v = dx/dt ↔ Angular velocity ω = dθ/dt</li>
+            <li>Acceleration a = dv/dt ↔ Angular acceleration α = dω/dt</li>
+            <li>Mass m (scalar) ↔ Moment of inertia I (depends on axis!)</li>
+            <li>Force F⃗ ↔ Torque τ⃗ = r⃗ × F⃗</li>
+            <li>Newton's 2nd: F = ma ↔ τ = Iα</li>
+            <li>Linear momentum p = mv ↔ Angular momentum L = Iω</li>
+            <li>Impulse J = FΔt ↔ Angular impulse = τΔt</li>
+            <li>Kinetic energy ½mv² ↔ ½Iω²</li>
+            <li>Work W = Fx ↔ W = τθ</li>
+            <li>Power P = Fv ↔ P = τω</li>
+          </ul>
+          <p><strong>Limits of the analogy:</strong></p>
+          <ul>
+            <li>Mass m is a scalar, the same regardless of direction. Moment of inertia I is a <em>tensor</em> — it depends on which axis you choose. For 3D rotation, I becomes a 3×3 inertia tensor.</li>
+            <li>Torque and angular momentum are axial vectors (pseudovectors) — they transform differently under reflection than true vectors like force and linear momentum.</li>
+            <li>Rotational equations assume a fixed axis; for general 3D rotation (like a tumbling asteroid), Euler's equations are needed.</li>
+          </ul>
+          <div class="key-point">The analogy is perfect for fixed-axis rotation in 2D but breaks down for complex 3D rotation — there, I becomes a tensor and ω and L can point in different directions.</div>
+        </div>
+      </div>
+
+      <div class="desc-card">
+        <div class="desc-q-row">
+          <span class="desc-q-num hard">5</span>
+          <span class="desc-q-text">Why does a spinning top not fall over immediately? Explain nutation and precession, and describe what eventually causes the top to fall.</span>
+        </div>
+        <button class="answer-toggle" onclick="toggleAns(this)">Show Answer</button>
+        <div class="desc-answer">
+          <h4>Full Answer</h4>
+          <p><strong>Why it doesn't fall immediately:</strong> The spinning top has large angular momentum L⃗ along its axis. Gravity creates a horizontal torque τ⃗ (perpendicular to L⃗). Since τ⃗ = dL⃗/dt, this torque changes the direction of L⃗ continuously, causing the spin axis to trace a cone — this is <strong>steady precession</strong>. The top doesn't fall because the torque is "used up" changing the direction of L⃗ rather than tipping it over.</p>
+          <p><strong>Precession:</strong> The slow, smooth rotation of the spin axis around the vertical. Rate: Ω = mgr/(Iω). The entire spin axis sweeps out a cone.</p>
+          <p><strong>Nutation:</strong> Superimposed on precession is a wobbling motion — the top's axis bobs up and down as it precesses. This arises from the coupling between the precession motion and the gyroscopic response. A perfectly "nudge-free" start gives pure precession; any disturbance introduces nutation.</p>
+          <p><strong>Why it eventually falls — friction:</strong> The contact point of the top with the surface experiences friction. This gradually removes angular momentum (provides a decelerating torque). As ω decreases, L = Iω decreases, and the precession rate Ω = mgr/(Iω) increases. The top precesses faster and faster, nutates more violently, and eventually can no longer maintain its gyroscopic support — it falls over.</p>
+        </div>
+      </div>
+
+      <div class="desc-card">
+        <div class="desc-q-row">
+          <span class="desc-q-num hard">6</span>
+          <span class="desc-q-text">Explain how conservation of angular momentum applies to the formation of the Solar System and to neutron stars (pulsars). What are the order-of-magnitude changes in ω involved?</span>
+        </div>
+        <button class="answer-toggle" onclick="toggleAns(this)">Show Answer</button>
+        <div class="desc-answer">
+          <h4>Full Answer</h4>
+          <p><strong>Solar System formation:</strong> The Solar System formed from a rotating cloud of gas and dust (nebula) roughly 4.6 billion years ago. The cloud had a small initial angular velocity. As gravity caused it to collapse, radius R decreased dramatically — from hundreds of AU to the Sun's current radius of ~700,000 km. By conservation of L = Iω ≈ MR²ω, as R → smaller, ω → larger. The collapse flattened the cloud into a disk and made the Sun spin. Most angular momentum ended up in the planets, not the Sun, due to angular momentum transfer through magnetic braking and early solar wind.</p>
+          <p><strong>Neutron star (pulsar) formation:</strong> When a massive star's core collapses in a supernova:</p>
+          <ul>
+            <li>Initial stellar core radius: ~10,000 km, spin period: ~hours</li>
+            <li>Neutron star radius: ~10 km (factor of 1000 smaller)</li>
+            <li>Since I ∝ R², I decreases by factor ~10⁶</li>
+            <li>Therefore ω increases by ~10⁶, and spin period shrinks from hours to <em>milliseconds</em></li>
+          </ul>
+          <p>Millisecond pulsars spin up to 700 times per second. This is conservation of angular momentum operating on an astronomical scale — the same physics that governs a figure skater, scaled up by 10²⁰ kg.</p>
+          <div class="key-point">Angular momentum conservation is scale-independent — from spinning tops to collapsing stars, L = Iω = constant when τ_net = 0.</div>
+        </div>
+      </div>
+
+      <div class="desc-card">
+        <div class="desc-q-row">
+          <span class="desc-q-num hard">7</span>
+          <span class="desc-q-text">Analyze the forces and torques acting on a car going around a banked curve. How does banking reduce the reliance on friction, and what is the ideal banking angle?</span>
+        </div>
+        <button class="answer-toggle" onclick="toggleAns(this)">Show Answer</button>
+        <div class="desc-answer">
+          <h4>Full Answer</h4>
+          <p>On a flat curve, only friction provides the centripetal force. On a banked curve, the normal force N from the road has a horizontal component that contributes to centripetal acceleration — reducing or eliminating the need for friction.</p>
+          <p><strong>Force analysis on banked curve (ideal, no friction):</strong><br/>
+          Vertical: N cosθ = mg &nbsp;...(1)<br/>
+          Horizontal (centripetal): N sinθ = mv²/r &nbsp;...(2)</p>
+          <p>Dividing (2) by (1):<br/>tanθ = v²/(rg)</p>
+          <p><em>Ideal banking angle: θ = arctan(v²/rg)</em></p>
+          <p>At this angle, a car traveling at speed v needs zero friction to maintain the circular path. The normal force alone provides all centripetal force.</p>
+          <p><strong>What happens at non-ideal speeds:</strong></p>
+          <ul>
+            <li>v &lt; ideal: car tends to slide down the bank → friction acts up the slope</li>
+            <li>v &gt; ideal: car tends to slide up the bank → friction acts down the slope</li>
+          </ul>
+          <p><strong>Torque on the car:</strong> The car's weight creates a torque about the contact points that tends to roll the car. Banking shifts the effective gravity vector closer to vertical relative to the car, reducing this rollover torque — this is why motorcycles and cyclists lean into turns.</p>
+        </div>
+      </div>
+
+      <div class="desc-card">
+        <div class="desc-q-row">
+          <span class="desc-q-num hard">8</span>
+          <span class="desc-q-text">A yo-yo is modeled as a solid disk of mass M, outer radius R, and axle radius r₀, released from rest with the string unrolling from the axle. Derive its linear acceleration using Newton's Laws for both translation and rotation.</span>
+        </div>
+        <button class="answer-toggle" onclick="toggleAns(this)">Show Answer</button>
+        <div class="desc-answer">
+          <h4>Full Derivation</h4>
+          <p><strong>Setup:</strong> String unrolls from axle of radius r₀. Forces: Tension T upward (from string), Weight Mg downward. Taking downward as positive.</p>
+          <p><strong>Translation (F = ma, downward positive):</strong><br/>Mg − T = Ma_cm &nbsp;...(1)</p>
+          <p><strong>Rotation about center (τ = Iα):</strong><br/>Torque from tension: T × r₀ = Iα = ½MR² × α &nbsp;...(2)</p>
+          <p><strong>Constraint (string unrolls from axle, not outer radius):</strong><br/>a_cm = r₀ × α → α = a_cm/r₀ &nbsp;...(3)</p>
+          <p><strong>Substitute (3) into (2):</strong><br/>T = ½MR²(a_cm/r₀²) × (1/r₀) — wait, let's be careful:<br/>Tr₀ = ½MR² × (a_cm/r₀)<br/>T = MR²a_cm / (2r₀²) &nbsp;...(4)</p>
+          <p><strong>Substitute (4) into (1):</strong><br/>Mg − MR²a_cm/(2r₀²) = Ma_cm<br/>g = a_cm[1 + R²/(2r₀²)]</p>
+          <p><em>a_cm = g / [1 + R²/(2r₀²)]</em></p>
+          <div class="key-point">If r₀ → R (string at rim, like a cylinder), a_cm = 2g/3. If r₀ ≪ R (thin axle), a_cm → 0 — the yo-yo barely falls. This is why yo-yos with thin axles sleep (spin) longer at the bottom!</div>
+        </div>
+      </div>
+
+      <div class="desc-card">
+        <div class="desc-q-row">
+          <span class="desc-q-num hard">9</span>
+          <span class="desc-q-text">Explain how torque, angular momentum, and the right-hand rule give us a complete 3D picture of rotation. How can L⃗ and ω⃗ point in different directions, and what physical situation would cause this?</span>
+        </div>
+        <button class="answer-toggle" onclick="toggleAns(this)">Show Answer</button>
+        <div class="desc-answer">
+          <h4>Full Answer</h4>
+          <p><strong>For simple fixed-axis rotation:</strong> L⃗ = Iω⃗ — they point in the same direction. This is the case for all problems in a standard high school course.</p>
+          <p><strong>In 3D general rotation:</strong> The moment of inertia is not a scalar but a 3×3 <em>inertia tensor</em>. The relationship becomes L⃗ = Î·ω⃗ (matrix multiplication), and L⃗ and ω⃗ do not generally point in the same direction unless ω⃗ is along a <em>principal axis</em> of the body.</p>
+          <p><strong>Physical example — a spinning asymmetric object:</strong> Consider a rectangular block thrown spinning in the air. If it spins about its longest or shortest axis (principal axes), the rotation is stable and L⃗ ∥ ω⃗. If it spins about the intermediate axis, the motion is unstable (Dzhanibekov effect / tennis racket theorem) — it will spontaneously flip, demonstrating that L⃗ and ω⃗ can separate during free rotation.</p>
+          <p><strong>The right-hand rule in 3D:</strong> For any rotation, curl the right hand's fingers in the direction of rotation. The thumb points along both ω⃗ and L⃗ (for symmetric objects). Torques computed as r⃗ × F⃗ also follow the right-hand rule — the cross product direction is the axis about which that torque causes rotation.</p>
+          <div class="key-point">At advanced/university level: L = Iω only for rotation about principal axes. Generally, L = (Inertia tensor) · ω, and L⃗ ≠ direction of ω⃗ for asymmetric bodies.</div>
+        </div>
+      </div>
+
+      <div class="desc-card">
+        <div class="desc-q-row">
+          <span class="desc-q-num hard">10</span>
+          <span class="desc-q-text">Critically evaluate: "Friction always opposes motion, so when a cylinder rolls down a ramp, friction slows it down." Is this statement correct? What actually happens, and what is the role of static friction in rolling?</span>
+        </div>
+        <button class="answer-toggle" onclick="toggleAns(this)">Show Answer</button>
+        <div class="desc-answer">
+          <h4>Full Answer</h4>
+          <p><strong>The statement is misleading and requires careful correction.</strong></p>
+          <p><strong>What friction does in rolling without slipping:</strong> For a cylinder rolling down an incline, friction acts at the contact point. The contact point is instantaneously at rest relative to the ground (that's what rolling without slipping means). Therefore, the friction is <em>static</em>, not kinetic.</p>
+          <p><strong>Static friction does no work</strong> — because the contact point has zero displacement. It therefore does NOT remove kinetic energy from the system. Instead, it does something more subtle:</p>
+          <ul>
+            <li>Static friction provides an upward force along the slope, reducing translational acceleration</li>
+            <li>Simultaneously, static friction provides a torque about the center, causing angular acceleration</li>
+            <li>The net effect: energy that "would have" gone into translation is redirected into rotation</li>
+          </ul>
+          <p><strong>The correct statement:</strong> Friction in rolling without slipping does not slow the cylinder down overall — it converts some would-be translational KE into rotational KE. The total mechanical energy is conserved (no energy lost to friction). Without friction, the cylinder would slide without rotating and actually move faster, but kinetic friction would then do negative work and remove energy.</p>
+          <p><strong>When kinetic friction enters:</strong> If the slope is too steep or the surface too slick, static friction becomes insufficient, the rolling condition breaks down, and kinetic (sliding) friction does negative work — now the cylinder loses total mechanical energy.</p>
+          <div class="key-point">Static friction in rolling redirects energy between translational and rotational forms but does no work and removes no energy. Kinetic friction (sliding) does negative work and removes energy as heat.</div>
+        </div>
+      </div>
+
+    </div><!-- end desc hard -->
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>Made with <span>♥</span> for high school physics students · Rotational Motion &amp; Torque</p>
+  <p style="margin-top:0.5rem;font-size:0.82rem;">All formulas verified against standard AP/A-Level Physics curricula · Good luck on your test! 🎯</p>
+</footer>
+
+<script>
+  // Tab switching
+  const panels = { easy: 'panel-easy', medium: 'panel-medium', hard: 'panel-hard' };
+  const tabs = document.querySelectorAll('.tab-btn');
+
+  function switchTab(level) {
+    // Hide all panels
+    Object.values(panels).forEach(id => {
+      document.getElementById(id).classList.remove('active');
+    });
+    // Show selected
+    document.getElementById(panels[level]).classList.add('active');
+    // Update tab styles
+    tabs.forEach(btn => {
+      btn.className = 'tab-btn';
+    });
+    const idx = ['easy','medium','hard'].indexOf(level);
+    tabs[idx].className = `tab-btn active-${level}`;
+  }
+
+  // Descriptive tab switching
+  const descPanels = { easy: 'dpanel-easy', medium: 'dpanel-medium', hard: 'dpanel-hard' };
+  const descTabs = document.querySelectorAll('.desc-tab-btn');
+
+  function switchDescTab(level) {
+    Object.values(descPanels).forEach(id => {
+      document.getElementById(id).classList.remove('active');
+    });
+    document.getElementById(descPanels[level]).classList.add('active');
+    descTabs.forEach(btn => { btn.className = 'desc-tab-btn'; });
+    const idx = ['easy','medium','hard'].indexOf(level);
+    descTabs[idx].className = `desc-tab-btn active-${level}`;
+  }
+
+
+  function toggleAns(btn) {
+    const box = btn.nextElementSibling;
+    if (box.classList.contains('shown')) {
+      box.classList.remove('shown');
+      btn.textContent = 'Show Answer';
+    } else {
+      box.classList.add('shown');
+      btn.textContent = 'Hide Answer';
+    }
+  }
+</script>
+</body>
+</html>
